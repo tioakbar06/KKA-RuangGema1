@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koding dan KA Pekan 1 — Tabel, Field, Record, Tipe Data</title>
+<title>Koding dan KA Pekan 1 — Tabel, Record, Field, dan Tipe Data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -154,6 +154,50 @@ li b{color:var(--tinta);font-weight:700}
 .perintah .teks{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--tinta)}
 .perintah .balas{margin-left:auto;font-size:18px;font-weight:600;color:var(--kabut)}
 
+/* ══ Kartu tiga catatan (langkah 1) ══ */
+.catatan-kartu{
+  --w:var(--koral);
+  text-align:left;background:#fff;border:2px solid var(--garis);border-radius:20px;padding:22px 24px;
+  display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s,box-shadow .2s;position:relative;
+}
+.catatan-kartu:hover{border-color:var(--w);transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,24,56,.1)}
+.catatan-kartu .tulisan{font-size:19px;line-height:1.5;color:var(--tinta)}
+.catatan-kartu .tulisan.mono{font-family:var(--mono);font-size:17px;line-height:1.7}
+.catatan-kartu .sentuh{
+  margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:12px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--kabut);border:2px dashed var(--garis);
+  border-radius:999px;padding:5px 13px;
+}
+.catatan-kartu .kupas{
+  display:none;font-size:17px;line-height:1.45;color:#fff;background:var(--w);
+  border-radius:14px;padding:14px 16px;margin-top:auto;
+  animation:naik .4s cubic-bezier(.16,1,.3,1)
+}
+.catatan-kartu.buka{border-color:var(--w)}
+.catatan-kartu.buka .sentuh{display:none}
+.catatan-kartu.buka .kupas{display:block}
+
+/* ══ Penamaan istilah (langkah 3) ══ */
+.penamaan{
+  display:flex;align-items:center;gap:16px;justify-content:center;min-height:52px;
+  opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s
+}
+.penamaan.tampil{opacity:1;transform:none}
+.penamaan .cap-istilah{
+  font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:.18em;
+  background:var(--toska);color:#fff;padding:9px 20px;border-radius:999px
+}
+.penamaan .arti-istilah{font-size:21px;color:var(--tinta)}
+.penamaan .arti-istilah b{font-weight:700}
+
+/* ══ Perbandingan nomor telepon ══ */
+.banding{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.banding span{font-family:var(--mono);font-size:23px;font-weight:600}
+.banding .sebelum{color:var(--kabut);padding:9px 15px;border-radius:11px;background:#F3F6FF}
+.banding .panah{font-size:26px;color:var(--kabut)}
+.banding .sesudah{color:#B0301A;padding:9px 15px;border-radius:11px;background:#FFEFEB;border:2px solid var(--koral)}
+.banding .sesudah.utuh{color:#00584C;background:#E9FCF8;border-color:var(--toska)}
+
 /* ══ Tipe data ══ */
 .nilai-baris{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 16px;border:2px solid var(--garis);border-radius:14px;background:#fff;transition:border-color .18s,background .18s}
 .nilai-baris .nilai{font-family:var(--mono);font-size:21px;font-weight:600;color:var(--tinta)}
@@ -241,7 +285,7 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
     <div class="isi">
       <div><div class="eyebrow">Kaitan <span class="durasi">Pendahuluan · 15 menit</span></div><h2>Dari daftar topik ke tabel data</h2></div>
       <div class="k4">
-        <div class="tahap"><div class="no">SESI SEBELUMNYA</div><h4>Informatika hari ini</h4><p>Kalian menyusun lima topik dan berlatih menghitung frekuensi.</p></div>
+        <div class="tahap"><div class="no">PEKAN YANG SAMA</div><h4>Sesi Informatika</h4><p>Kalian menyusun <b>daftar topik</b> dari halaman rekomendasi masing-masing.</p></div>
         <div class="tahap kini" style="--aks:var(--toska)"><div class="no">SESI INI</div><h4>Merancang tabel</h4><p>Kita di sini. Menentukan kolom, tipe data, dan aturan pengisian.</p></div>
         <div class="tahap"><div class="no">PEKAN 2</div><h4>Mengisi data</h4><p>Format tabel ini dipakai <b>tanpa perubahan</b> untuk mengumpulkan data kelas.</p></div>
         <div class="tahap"><div class="no">PEKAN 3-4</div><h4>Menelusuri &amp; memperbarui</h4><p>Tabel yang sama disaring, diurutkan, dikelompokkan, lalu ditambah data kedua.</p></div>
@@ -262,9 +306,10 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
         <div class="kotak">
           <div class="label">Di akhir sesi, kalian bisa</div>
           <ul class="poin">
-            <li>Menunjukkan mana <b>tabel</b>, <b>field</b>, dan <b>record</b> pada sebuah tabel.</li>
-            <li>Menentukan <b>tipe data</b> yang tepat untuk tiap kolom.</li>
-            <li>Merancang tabel tiga kolom untuk data kelas dan menyepakati aturan mengisinya.</li>
+            <li>Menunjukkan mana <b>tabel</b>, <b>record</b>, dan <b>field</b> pada sebuah tabel.</li>
+            <li>Menentukan <b>tipe data</b> yang tepat dan menjelaskan alasannya.</li>
+            <li>Merancang tabel tiga kolom lalu menyepakati <b>satu format kelas</b>.</li>
+            <li>Menyusun <b>kesepakatan etika data</b> sebelum data dikumpulkan.</li>
           </ul>
         </div>
       </div>
@@ -275,49 +320,84 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
     </div>
   </section>
 
-  <!-- 4 MASALAH -->
-  <section class="slide" data-judul="Masalahnya" style="--aks:var(--koral)">
-    <div class="isi">
-      <div><div class="eyebrow">Pemantik <span class="durasi">Pendahuluan</span></div><h2 class="padat">36 murid, 36 kertas, 180 baris.</h2></div>
-      <div class="k3">
-        <div class="kotak"><div class="angka-besar" style="color:var(--koral)" data-hitung="36">0</div><p class="kecil" style="margin-top:10px">daftar topik terpisah, satu per murid</p></div>
-        <div class="kotak"><div class="angka-besar" style="color:var(--oranye)" data-hitung="180">0</div><p class="kecil" style="margin-top:10px">baris data kalau tiap murid menulis lima topik</p></div>
-        <div class="kotak isi-warna" style="--aks:var(--toska)"><div class="angka-besar">1</div><p class="kecil" style="margin-top:10px">tabel bersama yang bisa disaring, diurutkan, dan dihitung</p></div>
+  <!-- 4 LANGKAH 1 · PEMANTIK: TIGA CATATAN -->
+  <section class="slide" data-judul="Langkah 1 · Tiga catatan" style="--aks:var(--koral)">
+    <div class="isi" style="gap:16px">
+      <div>
+        <div class="eyebrow">Pemantik · langkah 1 <span class="durasi">Pendahuluan · 10 menit</span></div>
+        <h2 class="padat">Tiga murid mencatat <em class="sorot garisbawah">hal yang sama</em>.</h2>
+        <p class="kecil" style="margin-top:8px">Ketiganya mencatat isi halaman rekomendasi mereka. Ketuk tiap catatan untuk melihat masalahnya.</p>
       </div>
-      <div class="definisi">
-        <div class="istilah">Basis data</div>
-        <p>Kumpulan data yang disimpan secara <b class="tebal">teratur</b> agar mudah dicari, ditambah, dan diolah. Bentuk paling sederhananya adalah sebuah tabel — dan spreadsheet sudah cukup untuk itu.</p>
+      <div class="k3" id="tigaCatatan" style="flex:1;min-height:0">
+        <button class="catatan-kartu" data-w="var(--koral)">
+          <div class="label" style="color:var(--koral)">Catatan 1 · kalimat bebas</div>
+          <p class="tulisan">Aku sering dapat video sepak bola sama highlight liga, kadang ada masak-masak juga, terus musik indo, sisanya soal HP baru.</p>
+          <span class="sentuh">ketuk</span>
+          <p class="kupas">Tidak ada batas antartopik. Mana yang satu catatan, mana yang catatan berikutnya, tidak jelas. Sumbernya juga tidak disebut.</p>
+        </button>
+        <button class="catatan-kartu" data-w="var(--oranye)">
+          <div class="label" style="color:var(--oranye)">Catatan 2 · daftar tanpa keterangan</div>
+          <p class="tulisan mono">• olahraga<br>• Kanal Sains<br>• memasak<br>• gadget<br>• Ruang Nada</p>
+          <span class="sentuh">ketuk</span>
+          <p class="kupas">Rapi, tetapi tidak diberi keterangan. Mana yang topik dan mana yang nama sumber tidak bisa dibedakan oleh orang lain.</p>
+        </button>
+        <button class="catatan-kartu" data-w="var(--ungu)">
+          <div class="label" style="color:var(--ungu)">Catatan 3 · tabel, urutan lain</div>
+          <p class="tulisan mono">Sumber &nbsp;| Topik &nbsp;| Nama<br>Kanal Sains | sains | Dea<br>Ruang Nada | musik | Dea</p>
+          <span class="sentuh">ketuk</span>
+          <p class="kupas">Sudah tabel, tetapi urutan kolomnya berbeda dari catatan lain dan memakai nama asli. Digabungkan begitu saja, isinya akan masuk ke kolom yang salah.</p>
+        </button>
+      </div>
+      <div class="kotak isi-warna">
+        <p class="lead">Pertanyaannya: <b>kalau ketiga catatan ini digabungkan menjadi satu untuk seluruh kelas, apa yang akan menyulitkan?</b></p>
       </div>
     </div>
   </section>
 
-  <!-- 5 ANATOMI TABEL (INTERAKTIF) -->
-  <section class="slide" data-judul="Aktivitas 1 · Bedah tabel" style="--aks:var(--toska)">
-    <div class="isi" style="gap:18px">
+  <!-- 5 LANGKAH 2 · TULIS JAWABAN -->
+  <section class="slide" data-judul="Langkah 2 · Tulis jawabanmu" style="--aks:var(--merahmuda)">
+    <div class="isi">
+      <div><div class="eyebrow">Respons murid · langkah 2 <span class="durasi">Pendahuluan · 10 menit</span></div><h2 class="padat">Tulis jawabanmu, lalu baca jawaban temanmu.</h2></div>
+      <div class="k3" style="flex:1;min-height:0">
+        <div class="kotak"><div class="label" style="color:var(--merahmuda)">1 · Tulis</div><h3>Satu atau dua kalimat</h3><p class="kecil">Tulis langsung di papan interaktif, atau kirim lewat Padlet/Mentimeter yang tautannya sudah dibagikan. Tidak perlu panjang.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--biru)">2 · Baca dan tanggapi</div><h3>Umpan balik antarteman</h3><p class="kecil">Pilih satu jawaban teman, lalu tambahkan satu hal: setuju karena apa, atau ada kesulitan lain yang belum disebut.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--toska)">3 · Dikumpulkan</div><h3>Jawaban yang mirip dikelompokkan</h3><p class="kecil">Jawaban yang berulang ditandai bersama. Dari situ ketahuan kesulitan mana yang paling sering kalian rasakan.</p></div>
+      </div>
+      <div class="kotak warna">
+        <p class="lead">Belum ada jawaban yang salah pada tahap ini. Yang dicari adalah <b class="tebal">apa yang kalian rasakan sulit</b> — nama teknisnya akan diberikan setelah kalian menunjukkannya sendiri.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 LANGKAH 3 · MENUNJUK DI LAYAR (INTERAKTIF) -->
+  <section class="slide" data-judul="Langkah 3 · Tunjuk di layar" style="--aks:var(--toska)">
+    <div class="isi" style="gap:14px">
       <div>
-        <div class="eyebrow">Aktivitas 1 · langkah 1 <span class="durasi">Inti · 15 menit</span></div>
-        <h2 class="padat">Bedah tabel: tunjuk langsung di layar.</h2>
+        <div class="eyebrow">Aktivitas 1 · langkah 3 <span class="durasi">Inti · 15 menit</span></div>
+        <h2 class="padat">Tunjuk dengan bahasa kalian sendiri dulu.</h2>
       </div>
       <div class="perintah">
-        <span class="no" id="soalNo">SOAL 1 / 4</span>
-        <span class="teks" id="soalTeks">Ketuk satu <b>record</b> pada tabel.</span>
-        <span class="balas" id="soalBalas">Ketuk angka baris, judul kolom, kotak isi, atau nama tabel.</span>
+        <span class="no" id="soalNo">TUNJUK 1 / 4</span>
+        <span class="teks" id="soalTeks">Tunjuk bagian yang memuat <b>satu catatan yang utuh</b>.</span>
+        <span class="balas" id="soalBalas">Maju ke layar, tunjuk langsung. Belum perlu istilah.</span>
       </div>
       <div class="papan">
         <button class="kapsi" id="kapsi" data-jenis="tabel">Tabel: Peminjaman Buku Perpustakaan</button>
         <table class="tb" id="tbBedah"></table>
       </div>
+      <div class="penamaan" id="penamaan"><span class="cap-istilah" id="namaIstilah">RECORD</span><span class="arti-istilah" id="artiIstilah"></span></div>
       <div class="aksi">
-        <button class="tombol" id="btnUlangBedah">Ulangi soal</button>
+        <button class="tombol" id="btnUlangBedah">Ulangi</button>
         <span class="hasil" id="skorBedah">Tepat: <b>0</b> dari 4</span>
+        <span class="hasil" style="color:var(--kabut)">Nama teknisnya muncul setelah kalian menunjuknya.</span>
       </div>
     </div>
   </section>
 
   <!-- 6 KOSAKATA -->
-  <section class="slide" data-judul="Kosakata basis data" style="--aks:var(--biru)">
+  <section class="slide" data-judul="Langkah 3 · Penamaan istilah" style="--aks:var(--biru)">
     <div class="isi">
-      <div><div class="eyebrow">Konsep · langkah 2 <span class="durasi">Inti</span></div><h2>Empat kata yang dipakai seterusnya</h2></div>
+      <div><div class="eyebrow">Penamaan · langkah 3 <span class="durasi">Inti</span></div><h2>Sekarang nama teknisnya</h2></div>
       <div class="k4">
         <div class="kotak"><div class="label" style="color:var(--biru)">Tabel</div><h3>Seluruh papan data</h3><p class="kecil">Satu tabel menyimpan satu jenis catatan. Punya nama, misalnya “Peminjaman Buku”.</p></div>
         <div class="kotak"><div class="label" style="color:var(--toska)">Field (kolom)</div><h3>Jenis keterangan</h3><p class="kecil">Satu kolom menyimpan satu jenis keterangan untuk semua baris, misalnya Judul Buku.</p></div>
@@ -325,15 +405,15 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
         <div class="kotak"><div class="label" style="color:var(--ungu)">Nilai (sel)</div><h3>Satu isian</h3><p class="kecil">Pertemuan satu baris dan satu kolom. Isinya satu data saja, tidak lebih.</p></div>
       </div>
       <div class="kotak warna">
-        <p class="lead">Cara mengingatnya: <b class="tebal">field</b> menjawab “keterangan apa?”, <b class="tebal">record</b> menjawab “tentang siapa atau apa?”, dan <b class="tebal">nilai</b> adalah jawabannya.</p>
+        <p class="lead">Kalian sudah menunjuk keempatnya tadi. Cara mengingatnya: <b class="tebal">field</b> menjawab “keterangan apa?”, <b class="tebal">record</b> menjawab “tentang siapa atau apa?”, dan <b class="tebal">nilai</b> adalah jawabannya.</p>
       </div>
     </div>
   </section>
 
   <!-- 7 CONTOH SEHARI-HARI -->
-  <section class="slide" data-judul="Tabel di sekitar kita" style="--aks:var(--oranye)">
+  <section class="slide" data-judul="Langkah 3 · Tabel di sekitar kita" style="--aks:var(--oranye)">
     <div class="isi">
-      <div><div class="eyebrow">Contoh sehari-hari · langkah 2 <span class="durasi">Inti</span></div><h2 class="padat">Kalian sudah pakai tabel setiap hari.</h2></div>
+      <div><div class="eyebrow">Contoh sehari-hari · langkah 3 <span class="durasi">Inti</span></div><h2 class="padat">Kalian sudah pakai tabel setiap hari.</h2></div>
       <div class="k3" style="flex:1;min-height:0">
         <div class="kotak"><div class="label" style="color:var(--koral)">Daftar hadir kelas</div><p class="kecil" style="margin-bottom:14px">Satu baris = satu murid. Kolomnya: nomor, nama, tanda hadir.</p><p class="kecil"><b class="tebal">Record:</b> satu murid<br><b class="tebal">Field:</b> nomor, nama, kehadiran</p></div>
         <div class="kotak"><div class="label" style="color:var(--toska)">Struk belanja</div><p class="kecil" style="margin-bottom:14px">Satu baris = satu barang. Kolomnya: nama barang, jumlah, harga.</p><p class="kecil"><b class="tebal">Record:</b> satu barang<br><b class="tebal">Field:</b> nama, jumlah, harga</p></div>
@@ -343,90 +423,114 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
     </div>
   </section>
 
-  <!-- 8 TIPE DATA -->
-  <section class="slide" data-judul="Tipe data" style="--aks:var(--ungu)">
-    <div class="isi tengah">
-      <div class="definisi" style="border-left-width:10px">
-        <div class="istilah" style="font-size:62px">Tipe data</div>
-        <p style="font-size:30px;margin-top:12px">Jenis isi yang boleh masuk ke sebuah kolom.</p>
+  <!-- 9 LANGKAH 4 · TIPE DATA -->
+  <section class="slide" data-judul="Langkah 4 · Tipe data" style="--aks:var(--ungu)">
+    <div class="isi">
+      <div><div class="eyebrow">Konsep · langkah 4 <span class="durasi">Inti · 10 menit</span></div><h2 class="padat">Nomor telepon yang kehilangan angka nolnya.</h2></div>
+      <div class="k2" style="align-items:stretch">
+        <div class="kotak" style="border-color:var(--koral)">
+          <div class="label" style="color:var(--koral)">Disimpan sebagai angka</div>
+          <div class="banding">
+            <span class="sebelum">0812 3344 5566</span>
+            <span class="panah">→</span>
+            <span class="sesudah">812 3344 5566</span>
+          </div>
+          <p class="kecil" style="margin-top:14px">Bagi komputer, angka nol di depan tidak menambah nilai apa pun, jadi dibuang. Nomornya menjadi salah dan tidak bisa dihubungi.</p>
+        </div>
+        <div class="kotak" style="border-color:var(--toska)">
+          <div class="label" style="color:var(--toska)">Disimpan sebagai teks</div>
+          <div class="banding">
+            <span class="sebelum">0812 3344 5566</span>
+            <span class="panah">→</span>
+            <span class="sesudah utuh">0812 3344 5566</span>
+          </div>
+          <p class="kecil" style="margin-top:14px">Isinya dibaca apa adanya, karakter demi karakter. Tidak ada yang hilang karena memang tidak pernah dihitung.</p>
+        </div>
       </div>
-      <div class="k2" style="margin-top:12px">
-        <div class="kotak"><div class="label" style="color:var(--biru)">Teks</div><h3>Untuk yang dibaca</h3><p class="kecil">Nama, kategori, kode, alamat situs. Boleh mengandung angka, tetapi angkanya tidak dihitung.</p></div>
+      <div class="k2">
+        <div class="kotak"><div class="label" style="color:var(--biru)">Teks</div><h3>Untuk yang dibaca</h3><p class="kecil">Nama, kategori, kode murid, alamat situs, nomor telepon. Boleh mengandung angka, tetapi angkanya tidak pernah dijumlahkan.</p></div>
         <div class="kotak"><div class="label" style="color:var(--oranye)">Angka</div><h3>Untuk yang dihitung</h3><p class="kecil">Jumlah, frekuensi, persentase, lama hari. Isinya bisa dijumlahkan atau dirata-ratakan.</p></div>
       </div>
       <div class="kotak warna" style="--aks:var(--koral)">
-        <p class="lead">Aturan praktisnya satu kalimat: <b class="tebal">kalau tidak pernah dijumlahkan, itu teks.</b> Nomor rumah, kode murid, dan nomor telepon semuanya teks.</p>
+        <p class="lead">Aturan praktisnya satu kalimat: <b class="tebal">kalau tidak pernah dijumlahkan, itu teks.</b></p>
       </div>
     </div>
   </section>
 
-  <!-- 9 TIPE DATA (INTERAKTIF) -->
-  <section class="slide" data-judul="Aktivitas 2 · Teks atau angka" style="--aks:var(--biru)">
-    <div class="isi" style="gap:16px">
+  <!-- 10 AKTIVITAS 2 · TIPE DATA (INTERAKTIF) -->
+  <section class="slide" data-judul="Langkah 4 · Aktivitas teks/angka" style="--aks:var(--biru)">
+    <div class="isi" style="gap:14px">
       <div>
-        <div class="eyebrow">Aktivitas 2 · langkah 2 <span class="durasi">Inti · 10 menit</span></div>
+        <div class="eyebrow">Aktivitas 2 · langkah 4 <span class="durasi">Inti · 10 menit</span></div>
         <h2 class="padat">Teks atau angka? Putuskan bersama.</h2>
       </div>
-      <div class="tumpuk" id="daftarNilai" style="flex:1;min-height:0;gap:10px"></div>
+      <div class="tumpuk" id="daftarNilai" style="flex:1;min-height:0;gap:9px"></div>
       <div class="aksi">
         <button class="tombol" id="btnUlangTipe">Ulangi</button>
-        <span class="hasil" id="skorTipe">Tepat: <b>0</b> dari 6</span>
+        <span class="hasil" id="skorTipe">Tepat: <b>0</b> dari 7</span>
       </div>
     </div>
   </section>
 
-  <!-- 10 RANCANGAN TABEL -->
-  <section class="slide" data-judul="Rancangan tabel kita" style="--aks:var(--toska)">
+  <!-- 11 LANGKAH 4 · APA ITU BASIS DATA -->
+  <section class="slide" data-judul="Langkah 4 · Basis data" style="--aks:var(--koral)">
+    <div class="isi tengah">
+      <div class="eyebrow">Penegasan · langkah 4 <span class="durasi">Inti</span></div>
+      <div class="definisi" style="border-left-width:10px">
+        <div class="istilah" style="font-size:52px">Basis data</div>
+        <p style="font-size:26px;margin-top:10px">Sekumpulan catatan yang <b class="tebal">formatnya disepakati lebih dahulu</b>, sehingga dapat diisi oleh banyak orang dan tetap dapat dibaca ulang oleh siapa pun.</p>
+      </div>
+      <div class="k3" style="margin-top:14px">
+        <div class="kotak"><div class="label" style="color:var(--kabut)">Bukan ini</div><h3>Sekadar rapi</h3><p class="kecil">Catatan 2 tadi rapi dan lurus, tetapi tetap tidak bisa digabungkan karena tidak ada keterangan kolomnya.</p></div>
+        <div class="kotak isi-warna" style="--aks:var(--toska)"><div class="label">Melainkan ini</div><h3>Formatnya disepakati dulu</h3><p class="kecil">Kolomnya apa, urutannya bagaimana, isinya ditulis dengan cara apa — semua ditentukan sebelum data dikumpulkan.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--biru)">Akibatnya</div><h3>Bisa diisi ramai-ramai</h3><p class="kecil">36 murid mengisi tabel yang sama, dan hasilnya tetap terbaca oleh orang yang tidak ikut mengisinya.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 LANGKAH 5 · RANCANGAN KELOMPOK -->
+  <section class="slide" data-judul="Langkah 5 · Rancangan kelompok" style="--aks:var(--toska)">
     <div class="isi">
-      <div><div class="eyebrow">Rancangan · langkah 3 <span class="durasi">Inti · 15 menit</span></div><h2 class="padat">Tabel kita hanya perlu <em class="sorot garisbawah">tiga kolom</em>.</h2></div>
+      <div><div class="eyebrow">Kerja kelompok · langkah 5 <span class="durasi">Inti · 15 menit</span></div><h2 class="padat">Rancang tabelnya: <em class="sorot garisbawah">tiga kolom</em> dan tipe datanya.</h2></div>
       <div class="k3">
         <div class="kotak"><div class="label" style="color:var(--biru)">Kolom 1 · teks</div><h3>Kode Murid</h3><p class="kecil" style="margin-bottom:10px">Menandai baris ini milik siapa, tanpa menyebut nama.</p><span class="chip" style="--w:var(--biru)">X-01</span></div>
         <div class="kotak"><div class="label" style="color:var(--toska)">Kolom 2 · teks</div><h3>Kategori atau Topik</h3><p class="kecil" style="margin-bottom:10px">Jenis konten yang muncul di halaman rekomendasi murid itu.</p><span class="chip" style="--w:var(--toska)">olahraga</span></div>
         <div class="kotak"><div class="label" style="color:var(--oranye)">Kolom 3 · teks</div><h3>Sumber</h3><p class="kecil" style="margin-bottom:10px">Nama akun atau situs tempat konten itu berasal.</p><span class="chip" style="--w:var(--oranye)">Kanal Sains</span></div>
       </div>
-      <div class="kotak warna">
-        <p class="lead">Ketiganya bertipe <b class="tebal">teks</b>. Kolom angka baru muncul di Pekan 3, saat frekuensi dan persentase dihitung. Rancangan ini kalian tulis di <b class="tebal">LK 1 Bagian C</b> beserta contoh isiannya.</p>
+      <div class="kotak isi-warna" style="--aks:var(--koral)">
+        <div class="label">Yang wajib ditulis kelompok</div>
+        <p class="lead">Tuliskan alasannya: <b>kode murid tetap bertipe teks meskipun mengandung angka, karena kode itu tidak pernah dijumlahkan atau dihitung, melainkan hanya dibaca sebagai penanda.</b></p>
       </div>
+      <p class="kecil">Rancangan tiga kolom beserta tipe datanya dan alasan di atas ditulis pada <b class="tebal">LK 1 Bagian C</b>. Kolom bertipe angka baru muncul di Pekan 3, saat frekuensi dihitung.</p>
     </div>
   </section>
 
-  <!-- 11 ETIKA DATA -->
-  <section class="slide" data-judul="Kenapa kode murid" style="--aks:var(--koral)">
+  <!-- 13 LANGKAH 6 · MENYEPAKATI SATU FORMAT -->
+  <section class="slide" data-judul="Langkah 6 · Satu format kelas" style="--aks:var(--oranye)">
     <div class="isi">
-      <div><div class="eyebrow">Etika data · langkah 4 <span class="durasi">Inti</span></div><h2 class="padat">Kenapa kode murid, bukan nama asli?</h2></div>
-      <div class="k3" style="flex:1;min-height:0">
-        <div class="kotak"><div class="label" style="color:var(--koral)">Alasan 1</div><h3>Halaman rekomendasi itu pribadi</h3><p class="kecil">Isinya menunjukkan minat, kebiasaan, bahkan suasana hati seseorang. Itu bukan hal yang pantas ditempel dengan nama.</p></div>
-        <div class="kotak"><div class="label" style="color:var(--oranye)">Alasan 2</div><h3>Data tetap berguna tanpa nama</h3><p class="kecil">Kita hanya perlu tahu bahwa baris-baris ini berasal dari orang yang berbeda. Siapa orangnya tidak mengubah hasil hitungan.</p></div>
-        <div class="kotak"><div class="label" style="color:var(--ungu)">Alasan 3</div><h3>Kelas jadi tempat yang aman</h3><p class="kecil">Tanpa nama, tidak ada yang bisa ditertawakan karena isi halamannya. Orang jadi jujur mengisi, dan datanya lebih tepat.</p></div>
+      <div>
+        <div class="eyebrow">Kesepakatan format · langkah 6 <span class="durasi">Inti · 12 menit</span></div>
+        <h2 class="padat">Tiap kelompok menayangkan, kelas memilih satu.</h2>
+        <p class="kecil" style="margin-top:8px">Rancangan kelompok ditayangkan di papan interaktif, dibandingkan, lalu disepakati satu format untuk seluruh kelas — tiga hal ini yang harus diputuskan.</p>
       </div>
-      <div class="kotak isi-warna">
-        <p class="lead">Tiga aturan yang berlaku sejak hari ini: pakai <b>kode murid</b>, jangan memotret layar, dan jangan menulis nama akun milik orang lain.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12 KESEPAKATAN -->
-  <section class="slide" data-judul="Kesepakatan kelas" style="--aks:var(--oranye)">
-    <div class="isi">
-      <div><div class="eyebrow">Kesepakatan kelas · langkah 4 <span class="durasi">Inti</span></div><h2 class="padat">Tiga hal yang harus disepakati sekarang.</h2></div>
       <div class="k3" style="flex:1;min-height:0">
-        <div class="kotak"><div class="label" style="color:var(--biru)">1 · Bentuk kode murid</div><p class="kecil" style="margin-bottom:12px">Satu bentuk saja untuk seluruh kelas. Usulan:</p><span class="chip" style="--w:var(--biru)">X-01 sampai X-36</span><p class="kecil" style="margin-top:12px">Bukan X1, bukan x-01, bukan 01.</p></div>
-        <div class="kotak"><div class="label" style="color:var(--toska)">2 · Cara menulis kategori</div><p class="kecil" style="margin-bottom:12px">Huruf kecil semua, satu kata kalau bisa:</p><span class="chip" style="--w:var(--toska)">olahraga</span><p class="kecil" style="margin-top:12px">Bukan Olahraga, bukan OLAHRAGA, bukan “sepak bola”.</p></div>
-        <div class="kotak"><div class="label" style="color:var(--oranye)">3 · Jumlah baris tiap murid</div><p class="kecil" style="margin-bottom:12px">Sama rata agar adil saat dihitung:</p><span class="chip" style="--w:var(--oranye)">5 baris per murid</span><p class="kecil" style="margin-top:12px">Tidak boleh kurang, tidak boleh lebih.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--biru)">1 · Urutan kolom</div><p class="kecil" style="margin-bottom:12px">Satu urutan saja, dipakai semua orang:</p><span class="chip" style="--w:var(--biru)">kode → kategori → sumber</span><p class="kecil" style="margin-top:12px">Kalau urutannya berbeda, isian akan masuk ke kolom yang salah saat digabung.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--toska)">2 · Nama tiap kolom</div><p class="kecil" style="margin-bottom:12px">Nama yang sama persis di semua lembar:</p><span class="chip" style="--w:var(--toska)">Kode Murid · Kategori · Sumber</span><p class="kecil" style="margin-top:12px">Bukan “Nama Kode”, bukan “Topik”, bukan “Asal”.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">3 · Cara penulisan isi</div><p class="kecil" style="margin-bottom:12px">Bentuk kode dan huruf kategori disamakan:</p><span class="chip" style="--w:var(--oranye)">X-01 · olahraga</span><p class="kecil" style="margin-top:12px">Bukan X1 atau x-01. Kategori huruf kecil semua.</p></div>
       </div>
       <div class="kotak warna">
-        <p class="lead">Tulis hasil kesepakatan ini di <b class="tebal">LK 1 Bagian D</b>. Format yang disepakati ditulis di papan supaya seluruh kelas memakai versi yang sama.</p>
+        <p class="lead">Format yang disepakati <b class="tebal">ditulis di papan interaktif dan dibiarkan tetap tampil</b> sebagai rujukan sampai Pekan 2. Pekan 2 memakainya tanpa perubahan.</p>
       </div>
     </div>
   </section>
 
   <!-- 13 PERIKSA BARIS (INTERAKTIF) -->
-  <section class="slide" data-judul="Aktivitas 3 · Periksa baris" style="--aks:var(--kuning)">
+  <section class="slide" data-judul="Langkah 6 · Periksa baris" style="--aks:var(--kuning)">
     <div class="isi" style="gap:16px">
       <div>
-        <div class="eyebrow" style="--aks:var(--oranye)">Aktivitas 3 · langkah 4 <span class="durasi">Inti · 10 menit</span></div>
-        <h2 class="padat">Baris mana yang sudah sesuai kesepakatan?</h2>
-        <p class="kecil" style="margin-top:8px">Ketuk baris yang menurut kalian benar, lalu tekan Periksa.</p>
+        <div class="eyebrow" style="--aks:var(--oranye)">Aktivitas 3 · langkah 6 <span class="durasi">Inti · 10 menit</span></div>
+        <h2 class="padat">Uji kesepakatan tadi: baris mana yang sudah sesuai?</h2>
+        <p class="kecil" style="margin-top:8px">Ketuk baris yang menurut kalian sudah mengikuti format kelas, lalu tekan Periksa.</p>
       </div>
       <div class="tumpuk" id="daftarBaris" style="flex:1;min-height:0;gap:9px"></div>
       <div class="aksi">
@@ -437,7 +541,26 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
     </div>
   </section>
 
-  <!-- 14 ASESMEN -->
+  <!-- 15 LANGKAH 7 · KESEPAKATAN ETIKA DATA -->
+  <section class="slide" data-judul="Langkah 7 · Etika data" style="--aks:var(--koral)">
+    <div class="isi">
+      <div>
+        <div class="eyebrow">Etika data · langkah 7 <span class="durasi">Inti · 10 menit</span></div>
+        <h2 class="padat">Empat butir yang wajib ada di LK 1 Bagian D.</h2>
+      </div>
+      <div class="k4" style="flex:1;min-height:0">
+        <div class="kotak"><div class="label" style="color:var(--koral)">Butir 1</div><h3>Identitas berupa kode murid</h3><p class="kecil">Setiap baris ditandai kode murid, bukan nama asli. Halaman rekomendasi menunjukkan minat dan kebiasaan seseorang — itu bukan hal yang pantas ditempel dengan nama.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">Butir 2</div><h3>Nama akun orang lain tidak dicatat</h3><p class="kecil">Yang ditulis di kolom sumber adalah nama kanal atau situs, bukan akun pribadi milik orang lain.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--ungu)">Butir 3</div><h3>Layar tidak dipotret</h3><p class="kecil">Data disalin dengan cara menuliskannya ke dalam tabel. Tangkapan layar memuat lebih banyak hal daripada yang kita perlukan.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--biru)">Butir 4</div><h3>Data hanya untuk proyek ini</h3><p class="kecil">Tidak disebarkan ke luar kelas, tidak dipakai untuk keperluan lain, dan berhenti dipakai setelah proyek selesai.</p></div>
+      </div>
+      <div class="kotak isi-warna">
+        <p class="lead">Simpulannya: <b>kesepakatan format membuat data dapat digabungkan, sedangkan kesepakatan etika membuat data itu layak dikumpulkan.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 ASESMEN -->
   <section class="slide" data-judul="Asesmen formatif 2" style="--aks:var(--biru)">
     <div class="isi">
       <div><div class="eyebrow">Asesmen formatif 2 <span class="durasi">Penutup · 8 menit</span></div><h2 class="padat">Yang dinilai dari rancangan tabel kalian</h2></div>
@@ -445,23 +568,23 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
         <div class="kotak">
           <div class="label">Rancangan struktur tabel · LK 1 Bagian C</div>
           <ul class="poin">
-            <li>Ada <b>tiga kolom</b> dengan nama yang jelas.</li>
-            <li>Setiap kolom dijelaskan <b>untuk apa</b> isinya.</li>
+            <li>Ada <b>tiga kolom</b>: kode murid, kategori, sumber.</li>
             <li><b>Tipe data</b> setiap kolom ditulis dan masuk akal.</li>
-            <li>Ada <b>contoh isian</b> yang sesuai bentuk kesepakatan.</li>
+            <li>Ada <b>alasan</b> mengapa kode murid tetap bertipe teks, ditulis dengan kalimat sendiri.</li>
+            <li>Ada <b>contoh isian</b> yang sesuai format kelas.</li>
           </ul>
         </div>
         <div class="kotak">
-          <div class="label">Kesepakatan dan etika data · LK 1 Bagian D</div>
+          <div class="label">Kesepakatan etika data · LK 1 Bagian D</div>
           <ul class="poin">
-            <li>Bentuk kode murid ditulis satu bentuk saja.</li>
-            <li>Cara menulis kategori disepakati dan konsisten.</li>
-            <li>Jumlah baris tiap murid ditentukan.</li>
-            <li>Alasan memakai kode murid dijawab dengan kalimat sendiri.</li>
+            <li>Identitas ditulis sebagai <b>kode murid</b>, bukan nama asli.</li>
+            <li>Nama akun milik orang lain <b>tidak dicatat</b>.</li>
+            <li>Layar <b>tidak dipotret</b>.</li>
+            <li>Data <b>hanya dipakai untuk proyek ini</b>.</li>
           </ul>
         </div>
       </div>
-      <p class="kecil">Umpan balik diberikan sebelum data mulai dikumpulkan — bukan sesudahnya. Rancangan yang keliru diperbaiki hari ini juga, karena Pekan 2 akan memakainya tanpa perubahan.</p>
+      <p class="kecil">Format kelas yang disepakati tetap tampil di papan interaktif sebagai rujukan. Umpan balik diberikan sebelum data mulai dikumpulkan — bukan sesudahnya — karena Pekan 2 memakai format ini tanpa perubahan.</p>
     </div>
   </section>
 
@@ -470,8 +593,8 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
     <div class="isi">
       <div><div class="eyebrow">Simpulan <span class="durasi">Penutup</span></div><h2 class="padat">Yang kalian bawa dari sesi ini</h2></div>
       <div class="definisi">
-        <div class="istilah" style="font-size:34px">Satu tabel, satu aturan, satu kelas.</div>
-        <p>Basis data bukan soal aplikasi yang canggih. Ia soal <b class="tebal">sepakat</b>: kolomnya apa, isinya bagaimana ditulis, dan siapa yang boleh muncul di dalamnya.</p>
+        <div class="istilah" style="font-size:32px">Sepakat format, sepakat etika.</div>
+        <p>Kesepakatan <b class="tebal">format</b> membuat data dapat digabungkan. Kesepakatan <b class="tebal">etika</b> membuat data itu layak dikumpulkan. Basis data bukan soal aplikasi yang canggih — ia soal dua kesepakatan itu.</p>
       </div>
       <div class="k3" style="flex:1;min-height:0">
         <div class="kotak isi-warna" style="--aks:var(--toska)"><div class="label">Ke Pekan 2</div><p class="kecil">Kalian mengisi tabel ini dengan halaman rekomendasi masing-masing, menyusun kamus kategori, lalu memeriksa data kelompok lain.</p></div>
@@ -486,9 +609,9 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
     <div class="isi tengah">
       <div class="eyebrow">Tiket keluar <span class="durasi">Penutup · 5 menit</span></div>
       <h1><span class="baris-judul"><span>Satu kalimat</span></span><span class="baris-judul"><span>sebelum pulang.</span></span></h1>
-      <p class="lead" style="margin-top:10px">Tulis di LK 1 Bagian D:</p>
-      <div class="kotak isi-warna" style="max-width:1080px">
-        <p style="font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1.35">“Kami memakai kode murid, bukan nama asli, karena ……… .”</p>
+      <p class="lead" style="margin-top:10px">Lengkapi dua kalimat ini di LK 1 Bagian D:</p>
+      <div class="kotak isi-warna" style="max-width:1120px">
+        <p style="font-family:var(--display);font-weight:700;font-size:27px;letter-spacing:-.02em;line-height:1.4">“Kesepakatan format membuat data kami bisa digabungkan, karena ……… .<br>Kesepakatan etika membuat data itu layak dikumpulkan, karena ……… .”</p>
       </div>
     </div>
   </section>
@@ -500,7 +623,7 @@ dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top
 <div id="kendali">
   <button class="bulat" id="btnMundur" aria-label="Salindia sebelumnya">‹</button>
   <button class="bulat" id="btnMaju" aria-label="Salindia berikutnya">›</button>
-  <span class="cap"><b id="capNo">1</b>/<span id="capTotal">16</span></span>
+  <span class="cap"><b id="capNo">1</b>/<span id="capTotal">18</span></span>
   <button class="teks" id="btnSuara">Suara aktif</button>
   <button class="teks" id="btnDaftar">Daftar</button>
   <button class="teks" id="btnLayar">Layar penuh</button>
@@ -718,6 +841,15 @@ function letusan(target){
   }
 }
 
+/* ══ Langkah 1 · tiga catatan ══ */
+document.querySelectorAll("#tigaCatatan .catatan-kartu").forEach(function(k){
+  k.style.setProperty("--w", k.dataset.w);
+  k.addEventListener("click", function(){
+    k.classList.toggle("buka");
+    if(k.classList.contains("buka")) Bunyi.tegang();
+  });
+});
+
 /* ══ Aktivitas 1 · bedah tabel ══ */
 const FIELD = ["Kode Buku","Judul Buku","Kelas Peminjam","Lama Pinjam (hari)"];
 const RECORD = [
@@ -727,10 +859,18 @@ const RECORD = [
   ["B-04","Kamus Bahasa Inggris","X-1","2"]
 ];
 const SOAL = [
-  {jenis:"record", teks:'Ketuk satu <b>record</b> pada tabel.', bantu:"Record adalah satu baris utuh."},
-  {jenis:"field",  teks:'Ketuk satu <b>field</b> pada tabel.',  bantu:"Field adalah satu kolom, dikenali dari judulnya."},
-  {jenis:"nilai",  teks:'Ketuk satu <b>nilai</b> data.',        bantu:"Nilai adalah satu kotak isian saja."},
-  {jenis:"tabel",  teks:'Ketuk <b>nama tabelnya</b>.',          bantu:"Nama tabel ada di atas, bukan di dalam kotak."}
+  {jenis:"record", teks:'Tunjuk bagian yang memuat <b>satu catatan yang utuh</b>.',
+   bantu:"Satu peminjaman, lengkap keterangannya. Belum perlu istilah.",
+   nama:"RECORD", arti:"Satu baris utuh seperti itu disebut <b>record</b>."},
+  {jenis:"field",  teks:'Tunjuk bagian yang memuat <b>satu jenis keterangan yang sama</b> untuk semua catatan.',
+   bantu:"Keterangan yang berulang di setiap catatan.",
+   nama:"FIELD", arti:"Satu kolom seperti itu disebut <b>field</b>."},
+  {jenis:"nilai",  teks:'Tunjuk <b>satu isian saja</b>, tidak lebih.',
+   bantu:"Pertemuan satu baris dan satu kolom.",
+   nama:"NILAI", arti:"Satu kotak isian disebut <b>nilai</b> atau sel."},
+  {jenis:"tabel",  teks:'Tunjuk <b>keseluruhannya</b> — nama papan datanya.',
+   bantu:"Ada di atas, di luar kotak-kotak isian.",
+   nama:"TABEL", arti:"Keseluruhannya disebut <b>tabel</b>."}
 ];
 let soalKe = 0, benarBedah = 0, kunciBedah = false;
 
@@ -779,10 +919,11 @@ function bersihSorot(){
 }
 function pasangSoal(){
   const s = SOAL[soalKe];
-  el("soalNo").textContent = "SOAL " + (soalKe+1) + " / 4";
+  el("soalNo").textContent = "TUNJUK " + (soalKe+1) + " / 4";
   el("soalTeks").innerHTML = s.teks;
   el("soalBalas").textContent = s.bantu;
   el("soalBalas").style.color = "";
+  el("penamaan").classList.remove("tampil");
   bersihSorot();
   kunciBedah = false;
 }
@@ -812,18 +953,21 @@ function jawab(jenis, pos){
     t.classList.add("sorot-tabel"); el("kapsi").classList.add("tepat");
   }
   Bunyi.benar();
-  el("soalBalas").textContent = "Tepat.";
+  el("soalBalas").textContent = "Tepat. Sekarang namanya:";
   el("soalBalas").style.color = "#00806E";
+  el("namaIstilah").textContent = s.nama;
+  el("artiIstilah").innerHTML = s.arti;
+  el("penamaan").classList.add("tampil");
   el("skorBedah").innerHTML = "Tepat: <b>" + benarBedah + "</b> dari 4";
   setTimeout(() => {
     if(soalKe < SOAL.length - 1){ soalKe++; pasangSoal(); }
     else {
       el("soalNo").textContent = "SELESAI";
-      el("soalTeks").innerHTML = "Empat-empatnya sudah kalian tunjuk.";
+      el("soalTeks").innerHTML = "Empat-empatnya sudah kalian tunjuk sendiri.";
       el("soalBalas").textContent = "Tekan Ulangi untuk mencoba lagi.";
       letusan(el("kapsi"));
     }
-  }, 1300);
+  }, 2600);
 }
 el("kapsi").addEventListener("click", () => jawab("tabel", {}));
 el("btnUlangBedah").addEventListener("click", () => {
@@ -836,6 +980,7 @@ gambarTabel(); pasangSoal();
 /* ══ Aktivitas 2 · tipe data ══ */
 const NILAI = [
   ["X-14","teks","Kode murid. Angkanya penanda, bukan sesuatu yang dijumlahkan."],
+  ["0812-3344-5566","teks","Nomor telepon. Kalau disimpan sebagai angka, nol di depannya hilang."],
   ["olahraga","teks","Nama kategori — jelas berupa kata."],
   ["7","angka","Lama pinjam. Bisa dijumlahkan dan dirata-ratakan."],
   ["Kanal Sains","teks","Nama sumber, berupa kata."],
@@ -845,7 +990,7 @@ const NILAI = [
 let benarTipe = 0;
 function gambarTipe(){
   const w = el("daftarNilai"); w.innerHTML = ""; benarTipe = 0;
-  el("skorTipe").innerHTML = "Tepat: <b>0</b> dari 6";
+  el("skorTipe").innerHTML = "Tepat: <b>0</b> dari " + NILAI.length;
   NILAI.forEach(([nilai, kunci, alasan], i) => {
     const d = document.createElement("div");
     d.className = "nilai-baris";
@@ -863,7 +1008,7 @@ function gambarTipe(){
         if(op === kunci){
           d.classList.add("selesai"); benarTipe++; Bunyi.benar();
           ct.textContent = alasan;
-          el("skorTipe").innerHTML = "Tepat: <b>" + benarTipe + "</b> dari 6";
+          el("skorTipe").innerHTML = "Tepat: <b>" + benarTipe + "</b> dari " + NILAI.length;
           if(benarTipe === NILAI.length) setTimeout(() => letusan(d), 250);
         } else {
           d.classList.add("salah"); Bunyi.salah();
@@ -887,11 +1032,11 @@ gambarTipe();
 
 /* ══ Aktivitas 3 · periksa baris ══ */
 const BARIS = [
-  [["X-07","olahraga","Kanal Olahraga"], true,  "Sesuai: kode murid benar, kategori huruf kecil, sumber terisi."],
-  [["Rani","musik","Ruang Nada"],        false, "Memakai nama asli. Harus diganti kode murid."],
-  [["X-12","KULINER","Dapur Cepat"],     false, "Kategori ditulis huruf besar. Kesepakatan kita huruf kecil."],
-  [["X-03","game",""],                   false, "Kolom sumber kosong. Setiap record harus lengkap."],
-  [["X-21","sains","Lab Data"],          true,  "Sesuai: ketiga kolom terisi dan bentuknya konsisten."]
+  [["X-07","olahraga","Kanal Olahraga"], true,  "Sesuai format kelas: bentuk kode benar, kategori huruf kecil, sumber terisi."],
+  [["Rani","musik","Ruang Nada"],        false, "Memakai nama asli. Melanggar butir 1 kesepakatan etika — harus kode murid."],
+  [["X-12","KULINER","Dapur Cepat"],     false, "Kategori ditulis huruf besar. Cara penulisan yang disepakati adalah huruf kecil."],
+  [["X-03","game",""],                   false, "Kolom sumber kosong. Setiap record harus lengkap agar bisa dihitung."],
+  [["X-21","sains","Lab Data"],          true,  "Sesuai format kelas: ketiga kolom terisi dan bentuknya konsisten."]
 ];
 function gambarBaris(){
   const w = el("daftarBaris"); w.innerHTML = "";
