@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koding dan KA Pekan 1 — Tabel, Field, Record, Tipe Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kertas:#FFFFFF; --tinta:#141838; --teks:#4A5273; --kabut:#7C84A3; --garis:#DCE2F5;
+  --koral:#FF5A3C; --biru:#2E5BFF; --toska:#00C2A8; --kuning:#FFC93C;
+  --ungu:#B44BFF; --merahmuda:#FF3D8B; --hijau:#52C41A; --oranye:#FF9F1C;
+  --aks:var(--biru);
+  --display:"Bricolage Grotesque",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --sans:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(1200px 800px at 20% 10%,#F0F3FF 0%,#DCE4FF 55%,#D3DDFF 100%);font-family:var(--sans);color:var(--teks);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--koral);outline-offset:3px}
+
+#bingkai{position:fixed;inset:0;display:grid;place-items:center}
+#panggung{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--kertas);border-radius:20px;box-shadow:0 30px 90px rgba(20,24,56,.22);transform-origin:center center}
+
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.34;pointer-events:none;z-index:0}
+#b1{width:620px;height:620px;background:var(--aks);top:-260px;right:-180px;animation:apung1 22s ease-in-out infinite}
+#b2{width:520px;height:520px;background:var(--toska);bottom:-240px;left:-160px;animation:apung2 26s ease-in-out infinite}
+#b3{width:380px;height:380px;background:var(--kuning);top:45%;right:8%;opacity:.2;animation:apung1 30s ease-in-out infinite reverse}
+@keyframes apung1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,60px) scale(1.14)}}
+@keyframes apung2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,-50px) scale(1.1)}}
+
+.slide{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;padding:62px 84px 76px}
+.slide.aktif{display:flex}
+.slide.masuk-maju{animation:geserKa .5s cubic-bezier(.16,1,.3,1)}
+.slide.masuk-mundur{animation:geserKi .5s cubic-bezier(.16,1,.3,1)}
+@keyframes geserKa{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes geserKi{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+
+.isi{flex:1;display:flex;flex-direction:column;gap:22px;min-height:0}
+.isi.tengah{justify-content:center;gap:18px}
+.slide.aktif .isi>*{animation:naik .6s cubic-bezier(.16,1,.3,1) backwards}
+.slide.aktif .isi>*:nth-child(1){animation-delay:.07s}
+.slide.aktif .isi>*:nth-child(2){animation-delay:.14s}
+.slide.aktif .isi>*:nth-child(3){animation-delay:.21s}
+.slide.aktif .isi>*:nth-child(4){animation-delay:.28s}
+.slide.aktif .isi>*:nth-child(5){animation-delay:.35s}
+.slide.aktif .isi>*:nth-child(6){animation-delay:.42s}
+@keyframes naik{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--aks);margin-bottom:16px}
+.eyebrow::before{content:"";width:34px;height:5px;border-radius:9px;background:var(--aks)}
+.eyebrow .durasi{color:var(--kabut);font-weight:400;letter-spacing:.12em}
+
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.04em;line-height:.94;font-size:88px;color:var(--tinta)}
+h1.kecilan{font-size:64px;line-height:1.02}
+h2{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1;font-size:58px;color:var(--tinta)}
+h2.padat{font-size:44px}
+h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:26px;color:var(--tinta);margin-bottom:8px}
+.lead{font-size:25px;line-height:1.45;color:var(--teks);max-width:74ch}
+.kecil{font-size:19px;line-height:1.5;color:var(--kabut);max-width:96ch}
+.sorot{color:var(--aks);font-style:normal}
+b.tebal{color:var(--tinta);font-weight:700}
+.garisbawah{background-image:linear-gradient(transparent 62%,color-mix(in srgb,var(--aks) 34%,transparent) 62%);background-size:0% 100%;background-repeat:no-repeat}
+.slide.aktif .garisbawah{animation:sapu .8s .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes sapu{to{background-size:100% 100%}}
+
+.kotak{background:var(--kertas);border:2px solid var(--garis);border-radius:20px;padding:24px 26px;box-shadow:0 6px 22px rgba(20,24,56,.05)}
+.kotak.warna{border-color:var(--aks);background:color-mix(in srgb,var(--aks) 7%,#fff)}
+.kotak.isi-warna{background:var(--aks);border-color:var(--aks);color:#fff}
+.kotak.isi-warna h3,.kotak.isi-warna .lead,.kotak.isi-warna .kecil,.kotak.isi-warna b{color:#fff}
+.kotak.isi-warna .label{color:rgba(255,255,255,.82)}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tumpuk{display:flex;flex-direction:column;gap:12px}
+.label{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--kabut);margin-bottom:12px}
+
+ol.langkah,ul.poin{margin-left:1.15em;display:flex;flex-direction:column;gap:11px}
+ol.langkah li,ul.poin li{font-size:21px;line-height:1.4;color:var(--teks)}
+ol.langkah li::marker{color:var(--aks);font-family:var(--mono);font-weight:600}
+ul.poin li::marker{color:var(--aks);font-size:1.1em}
+li b{color:var(--tinta);font-weight:700}
+.angka-besar{font-family:var(--display);font-weight:800;font-size:88px;line-height:.9;letter-spacing:-.045em}
+
+.tahap{border:2px solid var(--garis);border-radius:18px;padding:20px;background:var(--kertas);position:relative;overflow:hidden}
+.tahap.kini{border-color:var(--aks);background:color-mix(in srgb,var(--aks) 9%,#fff);transform:translateY(-6px)}
+.tahap .no{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.16em;color:var(--kabut)}
+.tahap.kini .no{color:var(--aks)}
+.tahap h4{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.015em;margin:8px 0 7px;color:var(--tinta)}
+.tahap p{font-size:16px;line-height:1.4;color:var(--kabut)}
+.tahap.kini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--aks)}
+
+.aksi{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tombol{padding:13px 24px;border-radius:999px;border:2px solid var(--garis);background:var(--kertas);font-weight:600;font-size:18px;color:var(--tinta);transition:transform .16s,box-shadow .16s,background .16s}
+.tombol:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,24,56,.12)}
+.tombol:active{transform:translateY(0) scale(.97)}
+.tombol.utama{background:var(--aks);border-color:var(--aks);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--aks) 40%,transparent)}
+.hasil{font-family:var(--mono);font-size:17px;color:var(--kabut)}
+.hasil b{color:var(--tinta)}
+
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:999px;border:2px solid var(--w);color:var(--w);font-size:18px;font-weight:600;background:color-mix(in srgb,var(--w) 12%,#fff);white-space:nowrap;animation:pop .42s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.taburan{display:flex;flex-wrap:wrap;gap:10px}
+
+.definisi{border-left:7px solid var(--aks);padding:6px 0 6px 24px;border-radius:3px}
+.definisi .istilah{font-family:var(--display);font-weight:800;font-size:42px;letter-spacing:-.03em;color:var(--tinta);line-height:1.05}
+.definisi p{font-size:23px;line-height:1.45;color:var(--teks);margin-top:8px;max-width:80ch}
+
+.baris-judul{display:block;overflow:hidden}
+.baris-judul>span{display:block;animation:angkat .8s cubic-bezier(.16,1,.3,1) backwards}
+.slide.aktif .baris-judul:nth-of-type(1)>span{animation-delay:.1s}
+.slide.aktif .baris-judul:nth-of-type(2)>span{animation-delay:.22s}
+.slide.aktif .baris-judul:nth-of-type(3)>span{animation-delay:.34s}
+@keyframes angkat{from{transform:translateY(105%)}to{transform:none}}
+.letus{position:absolute;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:5}
+
+/* ══ Tabel interaktif ══ */
+.papan{display:flex;flex-direction:column;align-items:center;gap:14px}
+.kapsi{
+  font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--kabut);padding:11px 22px;border-radius:12px;border:2px dashed var(--garis);transition:all .18s;
+}
+.kapsi:hover{border-color:var(--kabut);color:var(--tinta)}
+.tb{border-collapse:separate;border-spacing:0;font-size:19px}
+.tb th,.tb td{padding:0;border:0}
+.tb button{width:100%;height:100%;text-align:left;padding:13px 17px;font-size:19px;transition:background .18s,color .18s,transform .18s}
+.tb thead th{background:#F3F6FF;border-bottom:2px solid var(--garis)}
+.tb thead th:first-child{background:transparent;border-bottom:0}
+.tb thead th button{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
+.tb tbody td{border-bottom:1px solid var(--garis);color:var(--tinta)}
+.tb tbody td:first-child{border-bottom:0}
+.tb .pegangan{
+  font-family:var(--mono);font-size:14px;font-weight:600;color:var(--kabut);text-align:center;
+  padding:13px 14px;border-radius:9px;
+}
+.tb .pegangan:hover{background:#EDF1FF;color:var(--tinta)}
+.tb tbody td:not(:first-child) button:hover{background:#F3F6FF}
+.tb .tepat{background:color-mix(in srgb,var(--toska) 22%,#fff)!important}
+.tb .tepat button,.tb .tepat.pegangan{color:#00584C}
+.tb .keliru button,.tb .keliru{animation:goyang .42s}
+@keyframes goyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tb.sorot-tabel{outline:5px solid var(--toska);outline-offset:9px;border-radius:14px}
+.kapsi.tepat{border-color:var(--toska);border-style:solid;color:#00584C;background:color-mix(in srgb,var(--toska) 16%,#fff)}
+
+.perintah{
+  display:flex;align-items:center;gap:16px;padding:15px 24px;border-radius:16px;
+  background:color-mix(in srgb,var(--aks) 10%,#fff);border:2px solid var(--aks);
+}
+.perintah .no{font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.14em;color:var(--aks);white-space:nowrap}
+.perintah .teks{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--tinta)}
+.perintah .balas{margin-left:auto;font-size:18px;font-weight:600;color:var(--kabut)}
+
+/* ══ Tipe data ══ */
+.nilai-baris{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:11px 16px;border:2px solid var(--garis);border-radius:14px;background:#fff;transition:border-color .18s,background .18s}
+.nilai-baris .nilai{font-family:var(--mono);font-size:21px;font-weight:600;color:var(--tinta)}
+.nilai-baris .pil{padding:9px 20px;border-radius:999px;border:2px solid var(--garis);font-size:17px;font-weight:600;transition:all .16s}
+.nilai-baris .pil:hover{border-color:var(--biru);color:var(--biru)}
+.nilai-baris.selesai{background:#F6FFFD;border-color:var(--toska)}
+.nilai-baris.selesai .pil{opacity:.3;pointer-events:none}
+.nilai-baris.selesai .pil.dipilih{opacity:1;background:var(--toska);border-color:var(--toska);color:#fff}
+.nilai-baris.salah{background:#FFF3F0;border-color:var(--koral)}
+.nilai-baris.salah .pil.dipilih{opacity:1;background:var(--koral);border-color:var(--koral);color:#fff}
+.nilai-baris .catatan{grid-column:1/-1;font-size:16px;color:var(--kabut);margin-top:2px}
+
+/* ══ Periksa baris ══ */
+.br{display:grid;grid-template-columns:52px 1fr 1fr 1fr 44px;align-items:center;gap:0;border:2px solid var(--garis);border-radius:14px;background:#fff;overflow:hidden;transition:all .18s;width:100%;text-align:left}
+.br:hover{border-color:var(--kabut)}
+.br>span{padding:14px 16px;font-size:19px;color:var(--tinta);font-family:var(--mono)}
+.br>span:first-child{color:var(--kabut);font-size:15px}
+.br .kos{color:#C4C9DB;font-style:italic;font-family:var(--sans)}
+.br[aria-pressed="true"]{border-color:var(--kuning);background:#FFFAEC}
+.br .tik{justify-self:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--garis);display:grid;place-items:center;font-size:15px;font-weight:700;color:transparent;background:#fff;padding:0}
+.br[aria-pressed="true"] .tik{background:var(--kuning);border-color:#E5A800;color:#4A3400}
+.br[aria-pressed="true"] .tik::after{content:"✓"}
+.br.benar{border-color:var(--toska);background:#E9FCF8}
+.br.benar .tik{background:var(--toska);border-color:var(--toska);color:#fff}
+.br.benar .tik::after{content:"✓"}
+.br.salah{border-color:var(--koral);background:#FFEFEB}
+.br.salah .tik{background:var(--koral);border-color:var(--koral);color:#fff}
+.br.salah .tik::after{content:"✕"}
+.br .alasan{grid-column:2/6;padding:0 16px 12px;font-size:16px;color:var(--koral);font-family:var(--sans);display:none}
+.br.salah .alasan,.br.benar .alasan{display:block}
+.br.benar .alasan{color:#00806E}
+
+/* ══ Kendali ══ */
+#jejak{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(20,24,56,.1);z-index:50}
+#jejak i{display:block;height:100%;background:linear-gradient(90deg,var(--biru),var(--toska),var(--oranye));transition:width .45s cubic-bezier(.16,1,.3,1)}
+#kendali{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(20,24,56,.2);transition:opacity .3s,transform .3s}
+#kendali.sembunyi{opacity:0;transform:translateX(-50%) translateY(16px);pointer-events:none}
+#kendali button{border-radius:999px;height:44px;display:grid;place-items:center;color:var(--tinta);transition:background .16s}
+#kendali button.bulat{width:44px;font-size:22px;font-weight:700}
+#kendali button:hover{background:#EDF1FF}
+#kendali button[disabled]{opacity:.28;cursor:not-allowed}
+#kendali .cap{font-family:var(--mono);font-size:14px;color:var(--kabut);padding:0 8px;white-space:nowrap}
+#kendali .cap b{color:var(--tinta)}
+#kendali .teks{padding:0 16px;font-size:15px;font-weight:600}
+
+dialog{border:0;border-radius:22px;background:#fff;color:var(--tinta);max-width:660px;width:calc(100% - 40px);max-height:80vh;padding:30px;font-family:var(--sans);box-shadow:0 30px 80px rgba(20,24,56,.3)}
+dialog::backdrop{background:rgba(20,24,56,.45);backdrop-filter:blur(4px)}
+dialog h3{font-family:var(--display);font-size:26px;margin-bottom:16px}
+#isiDaftar{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow-y:auto;margin-bottom:20px}
+#isiDaftar button{text-align:left;padding:12px 15px;border-radius:12px;font-size:16px;color:var(--teks);display:flex;gap:14px;transition:background .14s}
+#isiDaftar button:hover{background:#EDF1FF;color:var(--tinta)}
+#isiDaftar button span{font-family:var(--mono);font-size:14px;color:var(--kabut);width:24px;flex:none}
+#isiDaftar button.kini{background:var(--biru);color:#fff}
+#isiDaftar button.kini span{color:rgba(255,255,255,.8)}
+dialog li{font-size:16px;color:var(--teks);line-height:1.6}
+dialog ul{margin-left:20px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+  .slide.aktif .garisbawah{background-size:100% 100%}
+}
+</style>
+</head>
+<body>
+
+<div id="bingkai">
+<div id="panggung">
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div>
+
+  <!-- 1 SAMPUL -->
+  <section class="slide" data-judul="Sampul" style="--aks:var(--toska)">
+    <div class="isi tengah">
+      <div class="eyebrow">Koding dan Kecerdasan Artifisial · Pekan 1 · 2 JP <span class="durasi">Fase E · Kelas X</span></div>
+      <h1>
+        <span class="baris-judul"><span>Tabel, field,</span></span>
+        <span class="baris-judul"><span>record, dan</span></span>
+        <span class="baris-judul"><span><em class="sorot">tipe data</em>.</span></span>
+      </h1>
+      <p class="lead" style="margin-top:12px;max-width:66ch">Daftar topik yang baru kalian susun di sesi Informatika masih berserakan di kertas masing-masing. Hari ini kita rancang <b class="tebal">satu tabel</b> yang bisa menampung data seluruh kelas — dan menyepakati aturan mengisinya.</p>
+    </div>
+  </section>
+
+  <!-- 2 KAITAN -->
+  <section class="slide" data-judul="Kaitan antarsesi" style="--aks:var(--biru)">
+    <div class="isi">
+      <div><div class="eyebrow">Kaitan <span class="durasi">Pendahuluan · 15 menit</span></div><h2>Dari daftar topik ke tabel data</h2></div>
+      <div class="k4">
+        <div class="tahap"><div class="no">SESI SEBELUMNYA</div><h4>Informatika hari ini</h4><p>Kalian menyusun lima topik dan berlatih menghitung frekuensi.</p></div>
+        <div class="tahap kini" style="--aks:var(--toska)"><div class="no">SESI INI</div><h4>Merancang tabel</h4><p>Kita di sini. Menentukan kolom, tipe data, dan aturan pengisian.</p></div>
+        <div class="tahap"><div class="no">PEKAN 2</div><h4>Mengisi data</h4><p>Format tabel ini dipakai <b>tanpa perubahan</b> untuk mengumpulkan data kelas.</p></div>
+        <div class="tahap"><div class="no">PEKAN 3-4</div><h4>Menelusuri &amp; memperbarui</h4><p>Tabel yang sama disaring, diurutkan, dikelompokkan, lalu ditambah data kedua.</p></div>
+      </div>
+      <p class="kecil">Kalau format tabel yang kita sepakati hari ini keliru, seluruh pekerjaan tiga pekan ke depan ikut keliru. Itu sebabnya sesi ini pendek tetapi menentukan.</p>
+    </div>
+  </section>
+
+  <!-- 3 TUJUAN -->
+  <section class="slide" data-judul="Tujuan sesi" style="--aks:var(--ungu)">
+    <div class="isi">
+      <div><div class="eyebrow">Tujuan pembelajaran <span class="durasi">Pendahuluan</span></div><h2>Yang akan kalian capai hari ini</h2></div>
+      <div class="k2">
+        <div class="kotak isi-warna">
+          <div class="label">Tujuan pembelajaran Koding dan KA</div>
+          <p class="lead">Memahami konsep basis data.</p>
+        </div>
+        <div class="kotak">
+          <div class="label">Di akhir sesi, kalian bisa</div>
+          <ul class="poin">
+            <li>Menunjukkan mana <b>tabel</b>, <b>field</b>, dan <b>record</b> pada sebuah tabel.</li>
+            <li>Menentukan <b>tipe data</b> yang tepat untuk tiap kolom.</li>
+            <li>Merancang tabel tiga kolom untuk data kelas dan menyepakati aturan mengisinya.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="kotak warna" style="--aks:var(--oranye)">
+        <div class="label" style="color:var(--oranye)">Hasil kerja yang dikumpulkan</div>
+        <p class="lead"><b class="tebal">LK 1 Bagian C</b> — Rancangan tabel data kelas &nbsp;·&nbsp; <b class="tebal">LK 1 Bagian D</b> — Kesepakatan kelas dan etika data</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 MASALAH -->
+  <section class="slide" data-judul="Masalahnya" style="--aks:var(--koral)">
+    <div class="isi">
+      <div><div class="eyebrow">Pemantik <span class="durasi">Pendahuluan</span></div><h2 class="padat">36 murid, 36 kertas, 180 baris.</h2></div>
+      <div class="k3">
+        <div class="kotak"><div class="angka-besar" style="color:var(--koral)" data-hitung="36">0</div><p class="kecil" style="margin-top:10px">daftar topik terpisah, satu per murid</p></div>
+        <div class="kotak"><div class="angka-besar" style="color:var(--oranye)" data-hitung="180">0</div><p class="kecil" style="margin-top:10px">baris data kalau tiap murid menulis lima topik</p></div>
+        <div class="kotak isi-warna" style="--aks:var(--toska)"><div class="angka-besar">1</div><p class="kecil" style="margin-top:10px">tabel bersama yang bisa disaring, diurutkan, dan dihitung</p></div>
+      </div>
+      <div class="definisi">
+        <div class="istilah">Basis data</div>
+        <p>Kumpulan data yang disimpan secara <b class="tebal">teratur</b> agar mudah dicari, ditambah, dan diolah. Bentuk paling sederhananya adalah sebuah tabel — dan spreadsheet sudah cukup untuk itu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ANATOMI TABEL (INTERAKTIF) -->
+  <section class="slide" data-judul="Aktivitas 1 · Bedah tabel" style="--aks:var(--toska)">
+    <div class="isi" style="gap:18px">
+      <div>
+        <div class="eyebrow">Aktivitas 1 · langkah 1 <span class="durasi">Inti · 15 menit</span></div>
+        <h2 class="padat">Bedah tabel: tunjuk langsung di layar.</h2>
+      </div>
+      <div class="perintah">
+        <span class="no" id="soalNo">SOAL 1 / 4</span>
+        <span class="teks" id="soalTeks">Ketuk satu <b>record</b> pada tabel.</span>
+        <span class="balas" id="soalBalas">Ketuk angka baris, judul kolom, kotak isi, atau nama tabel.</span>
+      </div>
+      <div class="papan">
+        <button class="kapsi" id="kapsi" data-jenis="tabel">Tabel: Peminjaman Buku Perpustakaan</button>
+        <table class="tb" id="tbBedah"></table>
+      </div>
+      <div class="aksi">
+        <button class="tombol" id="btnUlangBedah">Ulangi soal</button>
+        <span class="hasil" id="skorBedah">Tepat: <b>0</b> dari 4</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 KOSAKATA -->
+  <section class="slide" data-judul="Kosakata basis data" style="--aks:var(--biru)">
+    <div class="isi">
+      <div><div class="eyebrow">Konsep · langkah 2 <span class="durasi">Inti</span></div><h2>Empat kata yang dipakai seterusnya</h2></div>
+      <div class="k4">
+        <div class="kotak"><div class="label" style="color:var(--biru)">Tabel</div><h3>Seluruh papan data</h3><p class="kecil">Satu tabel menyimpan satu jenis catatan. Punya nama, misalnya “Peminjaman Buku”.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--toska)">Field (kolom)</div><h3>Jenis keterangan</h3><p class="kecil">Satu kolom menyimpan satu jenis keterangan untuk semua baris, misalnya Judul Buku.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">Record (baris)</div><h3>Satu catatan utuh</h3><p class="kecil">Satu baris berisi keterangan lengkap tentang satu hal, misalnya satu peminjaman.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--ungu)">Nilai (sel)</div><h3>Satu isian</h3><p class="kecil">Pertemuan satu baris dan satu kolom. Isinya satu data saja, tidak lebih.</p></div>
+      </div>
+      <div class="kotak warna">
+        <p class="lead">Cara mengingatnya: <b class="tebal">field</b> menjawab “keterangan apa?”, <b class="tebal">record</b> menjawab “tentang siapa atau apa?”, dan <b class="tebal">nilai</b> adalah jawabannya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 CONTOH SEHARI-HARI -->
+  <section class="slide" data-judul="Tabel di sekitar kita" style="--aks:var(--oranye)">
+    <div class="isi">
+      <div><div class="eyebrow">Contoh sehari-hari · langkah 2 <span class="durasi">Inti</span></div><h2 class="padat">Kalian sudah pakai tabel setiap hari.</h2></div>
+      <div class="k3" style="flex:1;min-height:0">
+        <div class="kotak"><div class="label" style="color:var(--koral)">Daftar hadir kelas</div><p class="kecil" style="margin-bottom:14px">Satu baris = satu murid. Kolomnya: nomor, nama, tanda hadir.</p><p class="kecil"><b class="tebal">Record:</b> satu murid<br><b class="tebal">Field:</b> nomor, nama, kehadiran</p></div>
+        <div class="kotak"><div class="label" style="color:var(--toska)">Struk belanja</div><p class="kecil" style="margin-bottom:14px">Satu baris = satu barang. Kolomnya: nama barang, jumlah, harga.</p><p class="kecil"><b class="tebal">Record:</b> satu barang<br><b class="tebal">Field:</b> nama, jumlah, harga</p></div>
+        <div class="kotak"><div class="label" style="color:var(--ungu)">Kontak di ponsel</div><p class="kecil" style="margin-bottom:14px">Satu baris = satu orang. Kolomnya: nama, nomor, catatan.</p><p class="kecil"><b class="tebal">Record:</b> satu kontak<br><b class="tebal">Field:</b> nama, nomor, catatan</p></div>
+      </div>
+      <p class="kecil">Yang membedakan basis data dari tumpukan kertas bukan alatnya, melainkan <b class="tebal">keteraturannya</b>: setiap baris punya bentuk yang sama, dan setiap kolom berisi jenis keterangan yang sama.</p>
+    </div>
+  </section>
+
+  <!-- 8 TIPE DATA -->
+  <section class="slide" data-judul="Tipe data" style="--aks:var(--ungu)">
+    <div class="isi tengah">
+      <div class="definisi" style="border-left-width:10px">
+        <div class="istilah" style="font-size:62px">Tipe data</div>
+        <p style="font-size:30px;margin-top:12px">Jenis isi yang boleh masuk ke sebuah kolom.</p>
+      </div>
+      <div class="k2" style="margin-top:12px">
+        <div class="kotak"><div class="label" style="color:var(--biru)">Teks</div><h3>Untuk yang dibaca</h3><p class="kecil">Nama, kategori, kode, alamat situs. Boleh mengandung angka, tetapi angkanya tidak dihitung.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">Angka</div><h3>Untuk yang dihitung</h3><p class="kecil">Jumlah, frekuensi, persentase, lama hari. Isinya bisa dijumlahkan atau dirata-ratakan.</p></div>
+      </div>
+      <div class="kotak warna" style="--aks:var(--koral)">
+        <p class="lead">Aturan praktisnya satu kalimat: <b class="tebal">kalau tidak pernah dijumlahkan, itu teks.</b> Nomor rumah, kode murid, dan nomor telepon semuanya teks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 TIPE DATA (INTERAKTIF) -->
+  <section class="slide" data-judul="Aktivitas 2 · Teks atau angka" style="--aks:var(--biru)">
+    <div class="isi" style="gap:16px">
+      <div>
+        <div class="eyebrow">Aktivitas 2 · langkah 2 <span class="durasi">Inti · 10 menit</span></div>
+        <h2 class="padat">Teks atau angka? Putuskan bersama.</h2>
+      </div>
+      <div class="tumpuk" id="daftarNilai" style="flex:1;min-height:0;gap:10px"></div>
+      <div class="aksi">
+        <button class="tombol" id="btnUlangTipe">Ulangi</button>
+        <span class="hasil" id="skorTipe">Tepat: <b>0</b> dari 6</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 RANCANGAN TABEL -->
+  <section class="slide" data-judul="Rancangan tabel kita" style="--aks:var(--toska)">
+    <div class="isi">
+      <div><div class="eyebrow">Rancangan · langkah 3 <span class="durasi">Inti · 15 menit</span></div><h2 class="padat">Tabel kita hanya perlu <em class="sorot garisbawah">tiga kolom</em>.</h2></div>
+      <div class="k3">
+        <div class="kotak"><div class="label" style="color:var(--biru)">Kolom 1 · teks</div><h3>Kode Murid</h3><p class="kecil" style="margin-bottom:10px">Menandai baris ini milik siapa, tanpa menyebut nama.</p><span class="chip" style="--w:var(--biru)">X-01</span></div>
+        <div class="kotak"><div class="label" style="color:var(--toska)">Kolom 2 · teks</div><h3>Kategori atau Topik</h3><p class="kecil" style="margin-bottom:10px">Jenis konten yang muncul di halaman rekomendasi murid itu.</p><span class="chip" style="--w:var(--toska)">olahraga</span></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">Kolom 3 · teks</div><h3>Sumber</h3><p class="kecil" style="margin-bottom:10px">Nama akun atau situs tempat konten itu berasal.</p><span class="chip" style="--w:var(--oranye)">Kanal Sains</span></div>
+      </div>
+      <div class="kotak warna">
+        <p class="lead">Ketiganya bertipe <b class="tebal">teks</b>. Kolom angka baru muncul di Pekan 3, saat frekuensi dan persentase dihitung. Rancangan ini kalian tulis di <b class="tebal">LK 1 Bagian C</b> beserta contoh isiannya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ETIKA DATA -->
+  <section class="slide" data-judul="Kenapa kode murid" style="--aks:var(--koral)">
+    <div class="isi">
+      <div><div class="eyebrow">Etika data · langkah 4 <span class="durasi">Inti</span></div><h2 class="padat">Kenapa kode murid, bukan nama asli?</h2></div>
+      <div class="k3" style="flex:1;min-height:0">
+        <div class="kotak"><div class="label" style="color:var(--koral)">Alasan 1</div><h3>Halaman rekomendasi itu pribadi</h3><p class="kecil">Isinya menunjukkan minat, kebiasaan, bahkan suasana hati seseorang. Itu bukan hal yang pantas ditempel dengan nama.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">Alasan 2</div><h3>Data tetap berguna tanpa nama</h3><p class="kecil">Kita hanya perlu tahu bahwa baris-baris ini berasal dari orang yang berbeda. Siapa orangnya tidak mengubah hasil hitungan.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--ungu)">Alasan 3</div><h3>Kelas jadi tempat yang aman</h3><p class="kecil">Tanpa nama, tidak ada yang bisa ditertawakan karena isi halamannya. Orang jadi jujur mengisi, dan datanya lebih tepat.</p></div>
+      </div>
+      <div class="kotak isi-warna">
+        <p class="lead">Tiga aturan yang berlaku sejak hari ini: pakai <b>kode murid</b>, jangan memotret layar, dan jangan menulis nama akun milik orang lain.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 KESEPAKATAN -->
+  <section class="slide" data-judul="Kesepakatan kelas" style="--aks:var(--oranye)">
+    <div class="isi">
+      <div><div class="eyebrow">Kesepakatan kelas · langkah 4 <span class="durasi">Inti</span></div><h2 class="padat">Tiga hal yang harus disepakati sekarang.</h2></div>
+      <div class="k3" style="flex:1;min-height:0">
+        <div class="kotak"><div class="label" style="color:var(--biru)">1 · Bentuk kode murid</div><p class="kecil" style="margin-bottom:12px">Satu bentuk saja untuk seluruh kelas. Usulan:</p><span class="chip" style="--w:var(--biru)">X-01 sampai X-36</span><p class="kecil" style="margin-top:12px">Bukan X1, bukan x-01, bukan 01.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--toska)">2 · Cara menulis kategori</div><p class="kecil" style="margin-bottom:12px">Huruf kecil semua, satu kata kalau bisa:</p><span class="chip" style="--w:var(--toska)">olahraga</span><p class="kecil" style="margin-top:12px">Bukan Olahraga, bukan OLAHRAGA, bukan “sepak bola”.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--oranye)">3 · Jumlah baris tiap murid</div><p class="kecil" style="margin-bottom:12px">Sama rata agar adil saat dihitung:</p><span class="chip" style="--w:var(--oranye)">5 baris per murid</span><p class="kecil" style="margin-top:12px">Tidak boleh kurang, tidak boleh lebih.</p></div>
+      </div>
+      <div class="kotak warna">
+        <p class="lead">Tulis hasil kesepakatan ini di <b class="tebal">LK 1 Bagian D</b>. Format yang disepakati ditulis di papan supaya seluruh kelas memakai versi yang sama.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 PERIKSA BARIS (INTERAKTIF) -->
+  <section class="slide" data-judul="Aktivitas 3 · Periksa baris" style="--aks:var(--kuning)">
+    <div class="isi" style="gap:16px">
+      <div>
+        <div class="eyebrow" style="--aks:var(--oranye)">Aktivitas 3 · langkah 4 <span class="durasi">Inti · 10 menit</span></div>
+        <h2 class="padat">Baris mana yang sudah sesuai kesepakatan?</h2>
+        <p class="kecil" style="margin-top:8px">Ketuk baris yang menurut kalian benar, lalu tekan Periksa.</p>
+      </div>
+      <div class="tumpuk" id="daftarBaris" style="flex:1;min-height:0;gap:9px"></div>
+      <div class="aksi">
+        <button class="tombol utama" style="--aks:var(--oranye)" id="btnPeriksaBaris">Periksa</button>
+        <button class="tombol" id="btnUlangBaris">Ulangi</button>
+        <span class="hasil" id="skorBaris">Ditandai: <b>0</b> baris</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 ASESMEN -->
+  <section class="slide" data-judul="Asesmen formatif 2" style="--aks:var(--biru)">
+    <div class="isi">
+      <div><div class="eyebrow">Asesmen formatif 2 <span class="durasi">Penutup · 8 menit</span></div><h2 class="padat">Yang dinilai dari rancangan tabel kalian</h2></div>
+      <div class="k2" style="flex:1;min-height:0">
+        <div class="kotak">
+          <div class="label">Rancangan struktur tabel · LK 1 Bagian C</div>
+          <ul class="poin">
+            <li>Ada <b>tiga kolom</b> dengan nama yang jelas.</li>
+            <li>Setiap kolom dijelaskan <b>untuk apa</b> isinya.</li>
+            <li><b>Tipe data</b> setiap kolom ditulis dan masuk akal.</li>
+            <li>Ada <b>contoh isian</b> yang sesuai bentuk kesepakatan.</li>
+          </ul>
+        </div>
+        <div class="kotak">
+          <div class="label">Kesepakatan dan etika data · LK 1 Bagian D</div>
+          <ul class="poin">
+            <li>Bentuk kode murid ditulis satu bentuk saja.</li>
+            <li>Cara menulis kategori disepakati dan konsisten.</li>
+            <li>Jumlah baris tiap murid ditentukan.</li>
+            <li>Alasan memakai kode murid dijawab dengan kalimat sendiri.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="kecil">Umpan balik diberikan sebelum data mulai dikumpulkan — bukan sesudahnya. Rancangan yang keliru diperbaiki hari ini juga, karena Pekan 2 akan memakainya tanpa perubahan.</p>
+    </div>
+  </section>
+
+  <!-- 15 SIMPULAN & JEMBATAN -->
+  <section class="slide" data-judul="Simpulan dan sesi berikutnya" style="--aks:var(--ungu)">
+    <div class="isi">
+      <div><div class="eyebrow">Simpulan <span class="durasi">Penutup</span></div><h2 class="padat">Yang kalian bawa dari sesi ini</h2></div>
+      <div class="definisi">
+        <div class="istilah" style="font-size:34px">Satu tabel, satu aturan, satu kelas.</div>
+        <p>Basis data bukan soal aplikasi yang canggih. Ia soal <b class="tebal">sepakat</b>: kolomnya apa, isinya bagaimana ditulis, dan siapa yang boleh muncul di dalamnya.</p>
+      </div>
+      <div class="k3" style="flex:1;min-height:0">
+        <div class="kotak isi-warna" style="--aks:var(--toska)"><div class="label">Ke Pekan 2</div><p class="kecil">Kalian mengisi tabel ini dengan halaman rekomendasi masing-masing, menyusun kamus kategori, lalu memeriksa data kelompok lain.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--biru)">Ke Pekan 3</div><p class="kecil">Tabel yang sama disaring, diurutkan, dan dikelompokkan untuk menemukan <b class="tebal">topik dominan</b>.</p></div>
+        <div class="kotak"><div class="label" style="color:var(--koral)">Ke Pekan 4</div><p class="kecil">Kumpulan data kedua ditambahkan dengan format yang sama, lalu dibandingkan dengan yang pertama.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 TIKET KELUAR -->
+  <section class="slide" data-judul="Tiket keluar" style="--aks:var(--merahmuda)">
+    <div class="isi tengah">
+      <div class="eyebrow">Tiket keluar <span class="durasi">Penutup · 5 menit</span></div>
+      <h1><span class="baris-judul"><span>Satu kalimat</span></span><span class="baris-judul"><span>sebelum pulang.</span></span></h1>
+      <p class="lead" style="margin-top:10px">Tulis di LK 1 Bagian D:</p>
+      <div class="kotak isi-warna" style="max-width:1080px">
+        <p style="font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1.35">“Kami memakai kode murid, bukan nama asli, karena ……… .”</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<div id="jejak"><i id="jejakIsi" style="width:0%"></i></div>
+<div id="kendali">
+  <button class="bulat" id="btnMundur" aria-label="Salindia sebelumnya">‹</button>
+  <button class="bulat" id="btnMaju" aria-label="Salindia berikutnya">›</button>
+  <span class="cap"><b id="capNo">1</b>/<span id="capTotal">16</span></span>
+  <button class="teks" id="btnSuara">Suara aktif</button>
+  <button class="teks" id="btnDaftar">Daftar</button>
+  <button class="teks" id="btnLayar">Layar penuh</button>
+</div>
+
+<dialog id="dlgDaftar">
+  <h3>Daftar salindia</h3>
+  <div id="isiDaftar"></div>
+  <h3 style="font-size:18px;margin-bottom:8px">Pintasan</h3>
+  <ul>
+    <li><b>← →</b> atau <b>spasi</b> — berpindah salindia</li>
+    <li><b>Geser layar</b> — berpindah salindia pada PID</li>
+    <li><b>F</b> layar penuh · <b>D</b> daftar salindia</li>
+  </ul>
+  <div class="aksi" style="margin-top:22px"><button class="tombol utama" id="btnTutupDaftar">Tutup</button></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const el = id => document.getElementById(id);
+const kurangGerak = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ══════ Mesin bunyi — disintesis langsung di peramban, tanpa berkas audio ══════ */
+const Bunyi = (function(){
+  const NADA_TOPIK = [523.25,587.33,659.25,783.99,880.00,1046.50,1174.66,1318.51];
+  const PENTA = [523.25,587.33,659.25,783.99,880.00];
+  const TANGGA = [];
+  for(var _o=0;_o<2;_o++) PENTA.forEach(function(f){ TANGGA.push(f*Math.pow(2,_o)); });
+  let ctx = null, utama = null, hidup = true;
+
+  function siap(){
+    if(!hidup) return null;
+    try{
+      if(!ctx){
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        ctx = new AC();
+        utama = ctx.createGain();
+        utama.gain.value = 0.4;
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass"; lp.frequency.value = 7000;
+        utama.connect(lp); lp.connect(ctx.destination);
+      }
+      if(ctx.state === "suspended") ctx.resume();
+      return ctx;
+    }catch(e){ return null; }
+  }
+  function nada(f, tunda, lama, vol, jenis, fAkhir){
+    const c = siap(); if(!c) return;
+    const m = c.currentTime + (tunda || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = jenis || "sine";
+    o.frequency.setValueAtTime(f, m);
+    if(fAkhir) o.frequency.exponentialRampToValueAtTime(fAkhir, m + lama);
+    g.gain.setValueAtTime(0.0001, m);
+    g.gain.exponentialRampToValueAtTime(vol, m + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, m + lama);
+    o.connect(g); g.connect(utama);
+    o.start(m); o.stop(m + lama + 0.06);
+  }
+  function desis(tunda, lama, vol, hz){
+    const c = siap(); if(!c) return;
+    const n = Math.max(1, Math.floor(c.sampleRate * lama));
+    const buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2);
+    const s = c.createBufferSource(); s.buffer = buf;
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = hz || 2000; f.Q.value = 0.8;
+    const g = c.createGain(); g.gain.value = vol;
+    s.connect(f); f.connect(g); g.connect(utama);
+    s.start(c.currentTime + (tunda || 0));
+  }
+  return {
+    aktif: function(){ return hidup; },
+    alih: function(){ hidup = !hidup; if(hidup) siap(); return hidup; },
+    bangun: function(){ siap(); },
+    ketuk: function(){ nada(880, 0, 0.05, 0.045, "sine"); desis(0, 0.03, 0.025, 3200); },
+    geser: function(){ desis(0, 0.15, 0.04, 1500); nada(300, 0, 0.11, 0.03, "sine", 520); },
+    benar: function(){ nada(783.99, 0, 0.11, 0.15, "triangle"); nada(1046.50, 0.085, 0.2, 0.13, "triangle"); },
+    salah: function(){ nada(196, 0, 0.18, 0.11, "sawtooth", 147); },
+    tegang: function(){ nada(330, 0, 0.55, 0.09, "sine", 110); nada(247, 0.06, 0.5, 0.06, "sine", 98); },
+    naik: function(i, total){
+      const p = Math.min(Math.max((i - 1) / Math.max((total || 10) - 1, 1), 0), 1);
+      nada(TANGGA[Math.round(p * (TANGGA.length - 1))], 0, 0.13, 0.1, "triangle");
+    },
+    topik: function(i, kental){
+      const f = NADA_TOPIK[i % NADA_TOPIK.length];
+      nada(f, 0, 0.17, 0.15, "triangle");
+      const ulang = Math.round(Math.min(Math.max(kental || 0, 0), 1) * 3);
+      for(let k = 1; k <= ulang; k++) nada(f, 0.135 * k, 0.17, 0.15 * Math.pow(0.55, k), "triangle");
+    },
+    rayakan: function(){
+      [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98].forEach(function(f, i){
+        nada(f, i * 0.075, 0.3, 0.13, "triangle");
+      });
+      desis(0.06, 0.5, 0.03, 5200);
+    }
+  };
+})();
+
+const PALET = ["#FF5A3C","#2E5BFF","#00C2A8","#FFC93C","#B44BFF","#FF3D8B","#52C41A","#FF9F1C"];
+
+/* ══ Panggung 16:9 ══ */
+const panggung = el("panggung");
+function skala(){
+  const m = 26;
+  const s = Math.min((window.innerWidth - m*2)/1600, (window.innerHeight - m*2)/900);
+  panggung.style.transform = "scale(" + s + ")";
+}
+window.addEventListener("resize", skala); skala();
+
+/* ══ Navigasi ══ */
+const slides = Array.from(document.querySelectorAll(".slide"));
+let kini = 0;
+el("capTotal").textContent = slides.length;
+
+function tampil(i, arah){
+  const t = Math.max(0, Math.min(slides.length - 1, i));
+  if(t === kini && slides[kini].classList.contains("aktif")) return;
+  const d = arah !== undefined ? arah : (t > kini ? 1 : -1);
+  kini = t;
+  slides.forEach((s, n) => {
+    s.classList.remove("aktif","masuk-maju","masuk-mundur");
+    if(n === kini) s.classList.add("aktif", d >= 0 ? "masuk-maju" : "masuk-mundur");
+  });
+  el("capNo").textContent = kini + 1;
+  el("jejakIsi").style.width = ((kini+1)/slides.length*100) + "%";
+  el("btnMundur").disabled = kini === 0;
+  el("btnMaju").disabled = kini === slides.length - 1;
+  document.querySelectorAll("#isiDaftar button").forEach((b,n) => b.classList.toggle("kini", n === kini));
+  hitungNaik(slides[kini]);
+  Bunyi.geser();
+  munculKendali();
+}
+function hitungNaik(slide){
+  slide.querySelectorAll("[data-hitung]").forEach(n => {
+    const akhir = parseInt(n.dataset.hitung,10);
+    if(kurangGerak){ n.textContent = akhir; return; }
+    const mulai = performance.now(), lama = 950;
+    const jalan = t => {
+      const p = Math.min((t-mulai)/lama, 1);
+      n.textContent = Math.round(akhir * (1 - Math.pow(1-p,3)));
+      if(p < 1) requestAnimationFrame(jalan);
+    };
+    requestAnimationFrame(jalan);
+  });
+}
+el("btnMaju").addEventListener("click", () => tampil(kini+1, 1));
+el("btnMundur").addEventListener("click", () => tampil(kini-1, -1));
+document.addEventListener("keydown", e => {
+  if(el("dlgDaftar").open && e.key !== "Escape") return;
+  const k = e.key.toLowerCase();
+  if(["arrowright","pagedown"," "].includes(k)){ e.preventDefault(); tampil(kini+1, 1); }
+  else if(["arrowleft","pageup"].includes(k)){ e.preventDefault(); tampil(kini-1, -1); }
+  else if(e.key === "Home") tampil(0, -1);
+  else if(e.key === "End") tampil(slides.length-1, 1);
+  else if(k === "f") layarPenuh();
+  else if(k === "d") el("dlgDaftar").showModal();
+  else if(k === "s"){ Bunyi.alih(); labelSuara(); }
+});
+let xAwal = null;
+panggung.addEventListener("touchstart", e => { xAwal = e.changedTouches[0].clientX; munculKendali(); }, {passive:true});
+panggung.addEventListener("touchend", e => {
+  if(xAwal === null) return;
+  const d = e.changedTouches[0].clientX - xAwal;
+  if(Math.abs(d) > 70) tampil(kini + (d < 0 ? 1 : -1), d < 0 ? 1 : -1);
+  xAwal = null;
+}, {passive:true});
+
+slides.forEach((s,n) => {
+  const b = document.createElement("button");
+  b.innerHTML = '<span>' + (n+1) + '</span>' + s.dataset.judul;
+  b.addEventListener("click", () => { tampil(n); el("dlgDaftar").close(); });
+  el("isiDaftar").appendChild(b);
+});
+el("btnDaftar").addEventListener("click", () => el("dlgDaftar").showModal());
+el("btnTutupDaftar").addEventListener("click", () => el("dlgDaftar").close());
+function layarPenuh(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  else document.exitFullscreen && document.exitFullscreen();
+}
+el("btnLayar").addEventListener("click", layarPenuh);
+document.addEventListener("fullscreenchange", () => {
+  el("btnLayar").textContent = document.fullscreenElement ? "Keluar" : "Layar penuh";
+  setTimeout(skala, 80);
+});
+let jamKendali;
+function munculKendali(){
+  el("kendali").classList.remove("sembunyi");
+  clearTimeout(jamKendali);
+  jamKendali = setTimeout(() => el("kendali").classList.add("sembunyi"), 3200);
+}
+document.addEventListener("mousemove", munculKendali);
+munculKendali();
+
+function letusan(target){
+  Bunyi.rayakan();
+  if(kurangGerak) return;
+  const r = target.getBoundingClientRect(), p = panggung.getBoundingClientRect();
+  const s = r.width / target.offsetWidth;
+  const cx = (r.left - p.left)/s + target.offsetWidth/2;
+  const cy = (r.top - p.top)/s + target.offsetHeight/2;
+  for(let i = 0; i < 26; i++){
+    const d = document.createElement("div");
+    d.className = "letus";
+    d.style.background = PALET[i % PALET.length];
+    d.style.left = cx + "px"; d.style.top = cy + "px";
+    panggung.appendChild(d);
+    const a = (Math.PI*2*i)/26 + Math.random()*.4, j = 130 + Math.random()*190;
+    d.animate([
+      {transform:"translate(-50%,-50%) scale(1)",opacity:1},
+      {transform:"translate(" + (Math.cos(a)*j-7) + "px," + (Math.sin(a)*j-7) + "px) scale(0)",opacity:0}
+    ], {duration:900+Math.random()*350, easing:"cubic-bezier(.16,1,.3,1)"}).onfinish = () => d.remove();
+  }
+}
+
+/* ══ Aktivitas 1 · bedah tabel ══ */
+const FIELD = ["Kode Buku","Judul Buku","Kelas Peminjam","Lama Pinjam (hari)"];
+const RECORD = [
+  ["B-01","Ensiklopedia Sains","X-1","5"],
+  ["B-02","Kumpulan Cerpen","X-3","3"],
+  ["B-03","Atlas Dunia","X-2","7"],
+  ["B-04","Kamus Bahasa Inggris","X-1","2"]
+];
+const SOAL = [
+  {jenis:"record", teks:'Ketuk satu <b>record</b> pada tabel.', bantu:"Record adalah satu baris utuh."},
+  {jenis:"field",  teks:'Ketuk satu <b>field</b> pada tabel.',  bantu:"Field adalah satu kolom, dikenali dari judulnya."},
+  {jenis:"nilai",  teks:'Ketuk satu <b>nilai</b> data.',        bantu:"Nilai adalah satu kotak isian saja."},
+  {jenis:"tabel",  teks:'Ketuk <b>nama tabelnya</b>.',          bantu:"Nama tabel ada di atas, bukan di dalam kotak."}
+];
+let soalKe = 0, benarBedah = 0, kunciBedah = false;
+
+function gambarTabel(){
+  const t = el("tbBedah");
+  t.className = "tb";
+  t.innerHTML = "";
+  const thead = document.createElement("thead");
+  const trh = document.createElement("tr");
+  trh.innerHTML = "<th></th>";
+  FIELD.forEach((f, c) => {
+    const th = document.createElement("th");
+    th.dataset.kol = c;
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = f;
+    b.addEventListener("click", () => jawab("field", {kol:c}));
+    th.appendChild(b);
+    trh.appendChild(th);
+  });
+  thead.appendChild(trh); t.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  RECORD.forEach((r, ri) => {
+    const tr = document.createElement("tr");
+    const td0 = document.createElement("td");
+    const pg = document.createElement("button");
+    pg.type = "button"; pg.className = "pegangan"; pg.textContent = (ri+1);
+    pg.addEventListener("click", () => jawab("record", {bar:ri}));
+    td0.appendChild(pg); tr.appendChild(td0);
+    r.forEach((v, ci) => {
+      const td = document.createElement("td");
+      td.dataset.kol = ci; td.dataset.bar = ri;
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = v;
+      b.addEventListener("click", () => jawab("nilai", {bar:ri, kol:ci}));
+      td.appendChild(b); tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+function bersihSorot(){
+  el("tbBedah").classList.remove("sorot-tabel");
+  el("kapsi").classList.remove("tepat");
+  el("tbBedah").querySelectorAll("td,th").forEach(s => s.classList.remove("tepat","keliru"));
+}
+function pasangSoal(){
+  const s = SOAL[soalKe];
+  el("soalNo").textContent = "SOAL " + (soalKe+1) + " / 4";
+  el("soalTeks").innerHTML = s.teks;
+  el("soalBalas").textContent = s.bantu;
+  el("soalBalas").style.color = "";
+  bersihSorot();
+  kunciBedah = false;
+}
+function jawab(jenis, pos){
+  if(kunciBedah) return;
+  const s = SOAL[soalKe];
+  const t = el("tbBedah");
+  if(jenis !== s.jenis){
+    let sel = null;
+    if(jenis === "record") sel = t.querySelectorAll("tbody tr")[pos.bar].querySelector(".pegangan");
+    else if(jenis === "field") sel = t.querySelector('thead th[data-kol="' + pos.kol + '"]');
+    else sel = t.querySelector('td[data-bar="' + pos.bar + '"][data-kol="' + pos.kol + '"]');
+    if(sel){ sel.classList.add("keliru"); setTimeout(() => sel.classList.remove("keliru"), 450); }
+    Bunyi.salah();
+    el("soalBalas").textContent = "Belum tepat. " + s.bantu;
+    el("soalBalas").style.color = "#FF5A3C";
+    return;
+  }
+  kunciBedah = true; benarBedah++;
+  if(jenis === "record"){
+    t.querySelectorAll("tbody tr")[pos.bar].querySelectorAll("td").forEach(td => td.classList.add("tepat"));
+  } else if(jenis === "field"){
+    t.querySelectorAll('[data-kol="' + pos.kol + '"]').forEach(c => c.classList.add("tepat"));
+  } else if(jenis === "nilai"){
+    t.querySelector('td[data-bar="' + pos.bar + '"][data-kol="' + pos.kol + '"]').classList.add("tepat");
+  } else {
+    t.classList.add("sorot-tabel"); el("kapsi").classList.add("tepat");
+  }
+  Bunyi.benar();
+  el("soalBalas").textContent = "Tepat.";
+  el("soalBalas").style.color = "#00806E";
+  el("skorBedah").innerHTML = "Tepat: <b>" + benarBedah + "</b> dari 4";
+  setTimeout(() => {
+    if(soalKe < SOAL.length - 1){ soalKe++; pasangSoal(); }
+    else {
+      el("soalNo").textContent = "SELESAI";
+      el("soalTeks").innerHTML = "Empat-empatnya sudah kalian tunjuk.";
+      el("soalBalas").textContent = "Tekan Ulangi untuk mencoba lagi.";
+      letusan(el("kapsi"));
+    }
+  }, 1300);
+}
+el("kapsi").addEventListener("click", () => jawab("tabel", {}));
+el("btnUlangBedah").addEventListener("click", () => {
+  soalKe = 0; benarBedah = 0;
+  el("skorBedah").innerHTML = "Tepat: <b>0</b> dari 4";
+  gambarTabel(); pasangSoal();
+});
+gambarTabel(); pasangSoal();
+
+/* ══ Aktivitas 2 · tipe data ══ */
+const NILAI = [
+  ["X-14","teks","Kode murid. Angkanya penanda, bukan sesuatu yang dijumlahkan."],
+  ["olahraga","teks","Nama kategori — jelas berupa kata."],
+  ["7","angka","Lama pinjam. Bisa dijumlahkan dan dirata-ratakan."],
+  ["Kanal Sains","teks","Nama sumber, berupa kata."],
+  ["36","angka","Jumlah murid. Dipakai dalam penghitungan."],
+  ["B-02","teks","Kode buku. Sama seperti kode murid, tidak pernah dihitung."]
+];
+let benarTipe = 0;
+function gambarTipe(){
+  const w = el("daftarNilai"); w.innerHTML = ""; benarTipe = 0;
+  el("skorTipe").innerHTML = "Tepat: <b>0</b> dari 6";
+  NILAI.forEach(([nilai, kunci, alasan], i) => {
+    const d = document.createElement("div");
+    d.className = "nilai-baris";
+    d.style.animation = "naik .45s cubic-bezier(.16,1,.3,1) backwards";
+    d.style.animationDelay = (0.2 + i*0.06) + "s";
+    d.innerHTML = '<span class="nilai">' + nilai + '</span>';
+    ["teks","angka"].forEach(op => {
+      const b = document.createElement("button");
+      b.className = "pil"; b.type = "button"; b.textContent = op === "teks" ? "Teks" : "Angka";
+      b.addEventListener("click", () => {
+        if(d.classList.contains("selesai") || d.classList.contains("salah")) return;
+        b.classList.add("dipilih");
+        const ct = document.createElement("span");
+        ct.className = "catatan";
+        if(op === kunci){
+          d.classList.add("selesai"); benarTipe++; Bunyi.benar();
+          ct.textContent = alasan;
+          el("skorTipe").innerHTML = "Tepat: <b>" + benarTipe + "</b> dari 6";
+          if(benarTipe === NILAI.length) setTimeout(() => letusan(d), 250);
+        } else {
+          d.classList.add("salah"); Bunyi.salah();
+          ct.textContent = "Belum tepat. " + alasan;
+          ct.style.color = "#FF5A3C";
+          setTimeout(() => {
+            d.classList.remove("salah");
+            b.classList.remove("dipilih");
+            ct.remove();
+          }, 2600);
+        }
+        d.appendChild(ct);
+      });
+      d.appendChild(b);
+    });
+    w.appendChild(d);
+  });
+}
+el("btnUlangTipe").addEventListener("click", gambarTipe);
+gambarTipe();
+
+/* ══ Aktivitas 3 · periksa baris ══ */
+const BARIS = [
+  [["X-07","olahraga","Kanal Olahraga"], true,  "Sesuai: kode murid benar, kategori huruf kecil, sumber terisi."],
+  [["Rani","musik","Ruang Nada"],        false, "Memakai nama asli. Harus diganti kode murid."],
+  [["X-12","KULINER","Dapur Cepat"],     false, "Kategori ditulis huruf besar. Kesepakatan kita huruf kecil."],
+  [["X-03","game",""],                   false, "Kolom sumber kosong. Setiap record harus lengkap."],
+  [["X-21","sains","Lab Data"],          true,  "Sesuai: ketiga kolom terisi dan bentuknya konsisten."]
+];
+function gambarBaris(){
+  const w = el("daftarBaris"); w.innerHTML = "";
+  el("skorBaris").innerHTML = "Ditandai: <b>0</b> baris";
+  BARIS.forEach(([isi, benar, alasan], i) => {
+    const b = document.createElement("button");
+    b.className = "br"; b.type = "button";
+    b.setAttribute("aria-pressed","false");
+    b.dataset.benar = benar ? "1" : "0";
+    b.style.animation = "naik .45s cubic-bezier(.16,1,.3,1) backwards";
+    b.style.animationDelay = (0.2 + i*0.07) + "s";
+    b.innerHTML = '<span>' + (i+1) + '</span>'
+      + '<span>' + isi[0] + '</span><span>' + isi[1] + '</span>'
+      + '<span' + (isi[2] ? '>' + isi[2] : ' class="kos">(kosong)') + '</span>'
+      + '<span class="tik"></span>'
+      + '<span class="alasan">' + alasan + '</span>';
+    b.addEventListener("click", () => {
+      if(b.classList.contains("benar") || b.classList.contains("salah")) return;
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      const n = Array.from(w.children).filter(x => x.getAttribute("aria-pressed") === "true").length;
+      el("skorBaris").innerHTML = "Ditandai: <b>" + n + "</b> baris";
+    });
+    w.appendChild(b);
+  });
+}
+el("btnPeriksaBaris").addEventListener("click", function(){
+  let tepat = 0;
+  Array.from(el("daftarBaris").children).forEach((b, i) => {
+    const harus = b.dataset.benar === "1";
+    const tandai = b.getAttribute("aria-pressed") === "true";
+    setTimeout(() => b.classList.add(tandai === harus ? "benar" : "salah"), i*70);
+    if(tandai === harus) tepat++;
+  });
+  if(tepat === 5) Bunyi.benar(); else Bunyi.salah();
+  el("skorBaris").innerHTML = "Penilaian tepat pada <b>" + tepat + "</b> dari 5 baris";
+  if(tepat === 5) setTimeout(() => letusan(this), 450);
+});
+el("btnUlangBaris").addEventListener("click", gambarBaris);
+gambarBaris();
+
+/* ══ Tombol suara ══ */
+function labelSuara(){ el("btnSuara").textContent = Bunyi.aktif() ? "Suara aktif" : "Suara mati"; }
+el("btnSuara").addEventListener("click", function(){ Bunyi.alih(); labelSuara(); if(Bunyi.aktif()) Bunyi.benar(); });
+labelSuara();
+document.addEventListener("click", function(e){
+  const b = e.target.closest("button");
+  if(b && b.id !== "btnSuara") Bunyi.ketuk();
+}, true);
+
+tampil(0, 1);
+})();
+</script>
+</body>
+</html>
